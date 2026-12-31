@@ -1,2323 +1,527 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="A personal website template structured as a satellite surface survey. Each project is a vector feature on a multispectral raster landscape.">
-  <title>Mohamad Mahdi Kalantari — Surface Survey</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #e8e4da;
-      --panel: #f4f1e9;
-      --panel-deep: #e8e4da;
-      --ink: #171a17;
-      --muted: #4f554f;
-      --subtle: #656a64;
-      --rule: #c6c1b5;
-      --rule-dark: #9e998d;
-      --accent: #be411e;
-      --accent-on-dark: #ff7955;
-      --map-ink: #151a17;
-      --font-display: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'IBM Plex Sans', Arial, sans-serif;
-      --font-mono: 'IBM Plex Mono', monospace;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      -webkit-font-smoothing: antialiased;
-    }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; }
-    ::selection { background: var(--accent); color: #fff; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .sr-only {
-      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-    }
-    .skip-link {
-      position: fixed; top: -60px; left: 12px; z-index: 200;
-      background: var(--ink); color: var(--panel); padding: 10px 14px;
-      font: 500 11px var(--font-mono); text-decoration: none;
-    }
-    .skip-link:focus { top: 10px; }
-
-    .mono { font-family: var(--font-mono); }
-    .eyebrow {
-      font: 500 10px/1.4 var(--font-mono);
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* Masthead */
-    .masthead {
-      height: 62px;
-      display: grid;
-      grid-template-columns: minmax(245px, 1fr) auto minmax(195px, 1fr);
-      align-items: stretch;
-      background: var(--panel);
-      border-bottom: 1px solid var(--ink);
-      position: relative;
-      z-index: 30;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 18px;
-      text-decoration: none;
-      min-width: 0;
-    }
-    .brand-mark {
-      flex: 0 0 23px;
-      width: 23px;
-      height: 23px;
-      border: 1px solid var(--ink);
-      position: relative;
-    }
-    .brand-mark::before, .brand-mark::after {
-      content: '';
-      position: absolute;
-      background: var(--ink);
-    }
-    .brand-mark::before { left: 50%; top: -5px; bottom: -5px; width: 1px; transform: translateX(-.5px); }
-    .brand-mark::after { top: 50%; left: -5px; right: -5px; height: 1px; transform: translateY(-.5px); }
-    .brand-mark i {
-      position: absolute; width: 5px; height: 5px; background: var(--accent);
-      left: 50%; top: 50%; transform: translate(-50%,-50%);
-    }
-    .brand-name {
-      font: 400 25px/1 var(--font-display);
-      letter-spacing: -.015em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-divider { width: 1px; height: 18px; background: var(--rule-dark); flex: 0 0 1px; margin: 0 2px; }
-    .brand-role {
-      font: 500 10px/1.2 var(--font-mono);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .band-nav { display: flex; align-items: stretch; border-left: 1px solid var(--rule); }
-    .band-btn {
-      appearance: none; border: 0; border-right: 1px solid var(--rule);
-      background: transparent; color: var(--muted);
-      padding: 0 14px;
-      min-width: 116px;
-      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
-      gap: 3px;
-      transition: background .15s ease, color .15s ease;
-      position: relative;
-    }
-    .band-btn:last-child { border-right: 0; }
-    .band-btn:hover { background: var(--panel-deep); color: var(--ink); }
-    .band-btn[aria-pressed="true"] { color: var(--ink); background: #ece7dc; box-shadow: inset 0 -3px var(--accent); }
-    .band-code { font: 600 10px/1 var(--font-mono); letter-spacing: .05em; }
-    .band-name { font: 500 10px/1 var(--font-sans); letter-spacing: .02em; }
-    .header-tools {
-      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
-      padding: 0 18px;
-    }
-    .sheet-tag {
-      font: 500 10px/1.3 var(--font-mono); letter-spacing: .1em;
-      color: var(--muted); text-align: right;
-    }
-    .help-trigger {
-      border: 1px solid var(--ink); background: transparent; color: var(--ink);
-      height: 28px; padding: 0 9px;
-      font: 600 10px var(--font-mono); letter-spacing: .06em;
-      flex: 0 0 auto;
-    }
-    .help-trigger:hover { background: var(--ink); color: var(--panel); }
-    .mobile-section-btn { display: none; }
-
-    /* Main workstation */
-    .workspace {
-      height: calc(100svh - 62px - 30px);
-      min-height: 460px;
-      display: grid;
-      grid-template-columns: 278px minmax(0, 1fr) 298px;
-      overflow: hidden;
-    }
-    .sidebar {
-      background: var(--panel);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      scrollbar-width: thin;
-      scrollbar-color: var(--rule-dark) transparent;
-    }
-    .left-sidebar { border-right: 1px solid var(--ink); display: flex; flex-direction: column; }
-    .right-sidebar { border-left: 1px solid var(--ink); display: flex; flex-direction: column; }
-
-    .profile-block { padding: 21px 19px 18px; border-bottom: 1px solid var(--rule); }
-    .profile-kicker { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .profile-kicker .edition { font: 500 9px var(--font-mono); color: var(--accent); letter-spacing: .1em; }
-    .profile-title {
-      margin: 0;
-      font: 400 44px/.92 var(--font-display);
-      letter-spacing: -.025em;
-    }
-    .profile-role {
-      margin: 9px 0 0;
-      font: 500 10px/1.4 var(--font-mono);
-      letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-    }
-    .profile-bio {
-      margin: 15px 0 0;
-      font: 400 12.5px/1.58 var(--font-sans);
-      color: var(--ink);
-      min-height: 38px;
-    }
-    .contact-links {
-      display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 16px;
-      padding-top: 12px; border-top: 1px solid var(--rule);
-    }
-    .contact-links a {
-      font: 500 10px/1.2 var(--font-mono);
-      text-decoration: underline; text-decoration-color: var(--rule-dark);
-      text-underline-offset: 3px;
-    }
-    .contact-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-    .section-header {
-      display: flex; align-items: baseline; justify-content: space-between;
-      padding: 13px 19px 9px;
-      border-bottom: 1px solid var(--rule);
-      font: 600 10px/1.2 var(--font-mono); letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .section-count { font-weight: 500; color: var(--muted); }
-    .feature-list { display: flex; flex-direction: column; }
-    .feature-row {
-      appearance: none; width: 100%; text-align: left;
-      border: 0; border-bottom: 1px solid var(--rule);
-      border-left: 3px solid transparent;
-      background: transparent; color: var(--ink);
-      padding: 10px 16px 10px 16px;
-      display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 6px;
-      transition: background .14s ease;
-    }
-    .feature-row:hover { background: #eae5da; }
-    .feature-row[aria-current="true"] {
-      background: #e5dfd2;
-      border-left-color: var(--accent);
-    }
-    .feature-num { font: 600 10px var(--font-mono); color: var(--muted); }
-    .feature-title { font: 600 11.5px/1.25 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .feature-geom {
-      font: 500 8.5px/1 var(--font-mono); letter-spacing: .04em;
-      border: 1px solid var(--rule-dark); padding: 3px 4px; color: var(--muted);
-      text-transform: uppercase;
-    }
-    .feature-row[aria-current="true"] .feature-num,
-    .feature-row[aria-current="true"] .feature-geom { color: var(--accent); border-color: var(--accent); }
-
-    .layers-section { padding-bottom: 16px; }
-    .layer-controls { padding: 5px 19px 0; }
-    .layer-toggle {
-      appearance: none; width: 100%; border: 0; border-bottom: 1px solid var(--rule);
-      background: transparent; padding: 9px 0;
-      display: flex; align-items: center; justify-content: space-between;
-      color: var(--ink); text-align: left;
-    }
-    .layer-toggle:hover .layer-name { color: var(--accent); }
-    .layer-name { font: 500 11px var(--font-sans); }
-    .layer-hint { display: block; font: 400 9px var(--font-mono); color: var(--muted); margin-top: 2px; }
-    .toggle-box {
-      width: 16px; height: 16px; border: 1px solid var(--ink);
-      display: inline-grid; place-items: center; flex: 0 0 16px;
-      background: transparent;
-    }
-    .layer-toggle[aria-pressed="true"] .toggle-box { background: var(--ink); }
-    .layer-toggle[aria-pressed="true"] .toggle-box::after {
-      content: ''; width: 6px; height: 6px; background: var(--accent-on-dark);
-    }
-
-    /* Map viewport */
-    .map-stage {
-      position: relative;
-      min-width: 0;
-      min-height: 0;
-      background: #1b221d;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    #mapCanvas {
-      position: absolute; inset: 0; display: block; width: 100%; height: 100%;
-      touch-action: none; cursor: crosshair;
-    }
-    #mapCanvas.is-panning { cursor: grabbing; }
-    #mapCanvas[data-tool="identify"] { cursor: default; }
-    #mapCanvas[data-tool="measure"] { cursor: crosshair; }
-    .map-intro {
-      position: absolute; top: 14px; left: 14px; z-index: 8;
-      width: 246px; padding: 12px 14px 13px;
-      background: var(--panel); border: 1px solid var(--ink);
-      box-shadow: 3px 3px 0 rgba(12,16,13,.35);
-      pointer-events: none;
-    }
-    .map-intro .eyebrow { color: var(--accent); }
-    .map-intro h2 {
-      margin: 5px 0 4px;
-      font: 400 22px/1.02 var(--font-display);
-      letter-spacing: -.01em;
-    }
-    .map-intro p {
-      margin: 0; font: 400 10.5px/1.45 var(--font-sans); color: var(--muted);
-    }
-    .map-controls {
-      position: absolute; top: 14px; right: 14px; z-index: 10;
-      display: flex; flex-direction: column; gap: 6px;
-      align-items: flex-end;
-    }
-    .control-cluster {
-      display: flex; flex-direction: column;
-      background: var(--map-ink); border: 1px solid rgba(244,241,233,.52);
-      box-shadow: 3px 3px 0 rgba(0,0,0,.28);
-    }
-    .map-tool-btn {
-      appearance: none; width: 38px; height: 38px; border: 0;
-      border-bottom: 1px solid rgba(244,241,233,.2);
-      background: transparent; color: var(--panel);
-      display: grid; place-items: center;
-      transition: background .14s ease;
-    }
-    .map-tool-btn:last-child { border-bottom: 0; }
-    .map-tool-btn:hover { background: rgba(244,241,233,.14); }
-    .map-tool-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
-    .map-tool-btn.zoom-split { height: 32px; font: 600 15px var(--font-mono); }
-    .map-tool-btn svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: square; }
-    .map-tool-btn { position: relative; }
-    .map-tool-btn .key-letter {
-      position: absolute; right: 3px; bottom: 2px;
-      font: 500 7px/1 var(--font-mono); opacity: .7;
-    }
-    .map-tool-btn[aria-pressed="true"] .key-letter { opacity: .9; }
-
-    .map-status-pill {
-      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-      z-index: 9; background: var(--map-ink); color: var(--panel);
-      border: 1px solid var(--accent-on-dark);
-      padding: 7px 12px;
-      font: 500 10px/1.2 var(--font-mono);
-      letter-spacing: .04em;
-      display: none; max-width: calc(100% - 290px); text-align: center;
-    }
-    .map-status-pill.visible { display: block; }
-
-    .season-dock {
-      position: absolute; left: 14px; bottom: 14px; z-index: 9;
-      width: min(326px, calc(100% - 140px));
-      background: var(--map-ink); color: var(--panel);
-      border: 1px solid rgba(244,241,233,.58);
-      box-shadow: 3px 3px 0 rgba(0,0,0,.28);
-      padding: 9px 12px 8px;
-    }
-    .season-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-    .season-top span { font: 500 9px var(--font-mono); letter-spacing: .12em; color: #b9beb6; }
-    .season-top strong { font: 500 10px var(--font-mono); color: var(--panel); white-space: nowrap; }
-    .season-range {
-      width: 100%; height: 18px; margin: 5px 0 2px;
-      appearance: none; background: transparent; cursor: pointer;
-    }
-    .season-range::-webkit-slider-runnable-track { height: 2px; background: #b9beb6; }
-    .season-range::-moz-range-track { height: 2px; background: #b9beb6; }
-    .season-range::-webkit-slider-thumb {
-      appearance: none; width: 11px; height: 11px; border: 1px solid #fff;
-      background: var(--accent-on-dark); margin-top: -4.5px; border-radius: 0;
-    }
-    .season-range::-moz-range-thumb {
-      width: 11px; height: 11px; border: 1px solid #fff;
-      background: var(--accent-on-dark); border-radius: 0;
-    }
-    .season-stops { display: flex; justify-content: space-between; }
-    .season-stop {
-      appearance: none; border: 0; padding: 1px 0; background: transparent;
-      color: #b9beb6; font: 500 8.5px var(--font-mono); letter-spacing: .04em;
-    }
-    .season-stop[aria-current="true"] { color: var(--accent-on-dark); }
-    .season-stop:hover { color: #fff; }
-
-    .scale-box {
-      position: absolute; right: 14px; bottom: 14px; z-index: 8;
-      min-width: 104px;
-      background: var(--map-ink); color: var(--panel);
-      border: 1px solid rgba(244,241,233,.58);
-      padding: 8px 10px 7px;
-      pointer-events: none;
-    }
-    .scale-label { display: flex; justify-content: space-between; gap: 8px; font: 500 9px var(--font-mono); }
-    .scale-rule {
-      height: 6px; border-left: 1.5px solid var(--panel);
-      border-right: 1.5px solid var(--panel); border-bottom: 1.5px solid var(--panel);
-      margin-top: 5px;
-    }
-    .compass {
-      position: absolute; right: 64px; bottom: 15px; z-index: 8;
-      width: 31px; height: 31px; border: 1px solid rgba(244,241,233,.55);
-      background: var(--map-ink); color: var(--panel);
-      display: flex; align-items: center; justify-content: center;
-      pointer-events: none;
-      font: 600 10px var(--font-mono);
-    }
-    .compass::before {
-      content: ''; position: absolute; top: 4px; left: 50%; width: 0; height: 0;
-      border-left: 3px solid transparent; border-right: 3px solid transparent;
-      border-bottom: 5px solid var(--accent-on-dark); transform: translateX(-50%);
-    }
-    .compass span { margin-top: 5px; font-size: 8px; }
-
-    .map-tooltip {
-      position: absolute; z-index: 14; pointer-events: none;
-      background: var(--map-ink); color: var(--panel);
-      border: 1px solid var(--panel); padding: 6px 8px;
-      font: 500 10px/1.3 var(--font-mono);
-      white-space: nowrap; display: none;
-      box-shadow: 2px 2px 0 rgba(0,0,0,.3);
-    }
-    .map-tooltip.visible { display: block; }
-    .map-tooltip em { font-style: normal; color: var(--accent-on-dark); margin-right: 7px; }
-
-    .map-key-popover {
-      position: absolute; top: 96px; right: 14px; z-index: 12;
-      width: 232px; background: var(--panel); color: var(--ink);
-      border: 1px solid var(--ink); box-shadow: 3px 3px 0 rgba(0,0,0,.3);
-      padding: 12px; display: none;
-    }
-    .map-key-popover.open { display: block; }
-    .key-popover-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
-    .key-close { border: 0; background: transparent; color: var(--ink); font: 600 13px var(--font-mono); padding: 0 2px; }
-    .map-key-popover .legend-row { grid-template-columns: 18px 1fr; font-size: 10px; padding: 4px 0; }
-
-    /* Inspector */
-    .inspector-head {
-      padding: 16px 18px 0;
-      border-bottom: 1px solid var(--rule);
-      display: flex; justify-content: space-between; align-items: baseline;
-    }
-    .inspector-head h2 {
-      margin: 3px 0 0; font: 400 26px/.95 var(--font-display);
-    }
-    .inspector-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--ink); }
-    .inspector-tab {
-      appearance: none; border: 0; border-right: 1px solid var(--rule);
-      background: transparent; padding: 10px 8px;
-      font: 600 10px var(--font-mono); letter-spacing: .07em;
-      color: var(--muted);
-    }
-    .inspector-tab:last-child { border-right: 0; }
-    .inspector-tab[aria-selected="true"] {
-      color: var(--ink); background: #e8e3d8; box-shadow: inset 0 -2px var(--accent);
-    }
-    .inspector-content { padding: 16px 18px 18px; }
-    .feature-inspector-title {
-      margin: 0 0 7px; font: 400 31px/.95 var(--font-display); letter-spacing: -.015em;
-    }
-    .feature-inspector-desc { margin: 0 0 12px; font: 400 12.5px/1.5 var(--font-sans); color: var(--muted); }
-    .feature-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid var(--ink); padding: 7px 10px;
-      font: 600 10.5px var(--font-mono); text-decoration: none;
-      background: transparent; color: var(--ink);
-    }
-    .feature-link:hover { background: var(--ink); color: var(--panel); }
-    .feature-minimap-wrap { margin-top: 15px; border: 1px solid var(--ink); background: #232923; }
-    .feature-minimap-head {
-      display: flex; justify-content: space-between; padding: 5px 7px;
-      background: var(--map-ink); color: var(--panel);
-      font: 500 8.5px var(--font-mono); letter-spacing: .07em;
-    }
-    #featureMap { display: block; width: 100%; height: 126px; }
-    .feature-meta-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-      margin-top: 13px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-    }
-    .meta-cell { padding: 8px 8px 8px 0; }
-    .meta-cell:nth-child(even) { border-left: 1px solid var(--rule); padding-left: 11px; }
-    .meta-cell:nth-child(n+3) { border-top: 1px solid var(--rule); }
-    .meta-label { display: block; font: 500 8.5px var(--font-mono); letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
-    .meta-value { font: 600 11px var(--font-mono); color: var(--ink); }
-    .feature-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
-    .nav-btn {
-      appearance: none; border: 1px solid var(--rule-dark); background: transparent;
-      color: var(--ink); padding: 8px; font: 600 10px var(--font-mono); letter-spacing: .05em;
-    }
-    .nav-btn:hover { border-color: var(--ink); background: var(--panel-deep); }
-    .coords-disclosure { margin-top: 12px; border-top: 1px solid var(--rule); }
-    .coords-disclosure summary {
-      list-style: none; cursor: pointer; padding: 9px 0;
-      font: 600 9.5px var(--font-mono); letter-spacing: .09em;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .coords-disclosure summary::-webkit-details-marker { display: none; }
-    .coords-disclosure summary::after { content: '+'; font-size: 13px; font-weight: 500; }
-    .coords-disclosure[open] summary::after { content: '−'; }
-    .coord-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding-bottom: 10px; }
-    .coord-item {
-      border: 1px solid var(--rule); background: #ece8de;
-      padding: 5px 6px; font: 500 8.5px/1.3 var(--font-mono);
-    }
-    .coord-item span { color: var(--accent); margin-right: 5px; font-weight: 600; }
-    .teaching-note {
-      margin: 14px 0 0; padding: 8px 0 8px 11px;
-      border-left: 2px solid var(--accent);
-      font: 400 11px/1.48 var(--font-sans); color: var(--muted);
-    }
-
-    /* Pixel inspector */
-    .pixel-summary { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
-    #pixelGrid {
-      width: 88px; height: 88px; flex: 0 0 88px;
-      border: 1px solid var(--ink); background: #1b221d;
-      image-rendering: pixelated; cursor: crosshair;
-    }
-    .pixel-summary-text { min-width: 0; flex: 1; }
-    .pixel-coord { margin: 0 0 4px; font: 600 14px/1.2 var(--font-mono); }
-    .pixel-class {
-      display: inline-block; padding: 3px 5px;
-      border: 1px solid var(--ink); background: var(--panel-deep);
-      font: 500 9px var(--font-mono); letter-spacing: .03em;
-    }
-    .pixel-note { margin: 6px 0 0; font: 400 10.5px/1.35 var(--font-sans); color: var(--muted); }
-    .band-bars { margin-top: 13px; border-top: 1px solid var(--rule); padding-top: 9px; }
-    .band-bars-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
-    .band-row {
-      display: grid; grid-template-columns: 55px 1fr 28px; align-items: center; gap: 6px;
-      margin: 5px 0; font: 500 9.5px var(--font-mono);
-    }
-    .band-track { height: 5px; background: #dad5c9; position: relative; overflow: hidden; }
-    .band-fill { height: 100%; background: var(--ink); width: 0; transition: width .16s ease; }
-    .band-row.is-active .band-fill { background: var(--accent); }
-    .band-row.is-active .band-name { color: var(--accent); font-weight: 600; }
-    .band-val { text-align: right; }
-    .index-strip {
-      display: grid; grid-template-columns: 1fr 1fr;
-      border: 1px solid var(--rule); margin-top: 11px;
-    }
-    .index-cell { padding: 8px 9px; }
-    .index-cell + .index-cell { border-left: 1px solid var(--rule); }
-    .index-cell strong { display: block; margin-top: 2px; font: 600 14px var(--font-mono); }
-
-    /* Band key */
-    .band-key { margin-top: auto; padding: 15px 18px 18px; border-top: 1px solid var(--ink); background: #ece8de; }
-    .band-key-title { font: 600 10px var(--font-mono); letter-spacing: .1em; margin: 4px 0 3px; }
-    .band-formula { font: 500 9.5px/1.4 var(--font-mono); color: var(--muted); margin: 0 0 10px; }
-    .legend-list { display: grid; gap: 0; }
-    .legend-row {
-      display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 8px;
-      padding: 4px 0; border-top: 1px solid #d4cfc3;
-      font: 500 10px/1.2 var(--font-sans);
-    }
-    .legend-swatch { width: 14px; height: 11px; border: 1px solid rgba(23,26,23,.55); }
-    .legend-code { font: 500 8.5px var(--font-mono); color: var(--muted); }
-    .band-teaching { margin: 10px 0 0; font: 400 10.5px/1.45 var(--font-sans); color: var(--muted); }
-
-    /* Status bar */
-    .statusbar {
-      height: 30px; padding: 0 14px;
-      background: var(--ink); color: var(--panel);
-      border-top: 1px solid var(--ink);
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
-      font: 500 9.5px/1 var(--font-mono); letter-spacing: .04em;
-      position: relative; z-index: 25;
-    }
-    .statusbar .status-right { text-align: right; }
-    .statusbar .status-center { color: #cfcbc0; }
-
-    /* Help dialog and toast */
-    dialog.help-dialog {
-      border: 1px solid var(--ink); background: var(--panel); color: var(--ink);
-      padding: 0; width: min(480px, calc(100vw - 24px));
-      box-shadow: 8px 8px 0 rgba(0,0,0,.45);
-    }
-    dialog.help-dialog::backdrop { background: rgba(14,18,15,.68); }
-    .dialog-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 18px; border-bottom: 1px solid var(--ink);
-    }
-    .dialog-head h2 { margin: 0; font: 400 27px/1 var(--font-display); }
-    .dialog-close { border: 0; background: transparent; font: 600 16px var(--font-mono); padding: 4px; }
-    .dialog-body { padding: 16px 18px 18px; }
-    .dialog-body p { margin: 0 0 14px; font: 400 12px/1.55 var(--font-sans); }
-    .keys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
-    .key-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--rule); font: 500 10px var(--font-sans); }
-    .key-row kbd { font: 600 9.5px var(--font-mono); border: 1px solid var(--ink); padding: 2px 5px; background: var(--panel-deep); }
-    .toast {
-      position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%);
-      z-index: 120; background: var(--ink); color: var(--panel);
-      border: 1px solid var(--accent-on-dark);
-      padding: 9px 14px; font: 500 10.5px var(--font-mono);
-      opacity: 0; pointer-events: none; transition: opacity .18s ease;
-      max-width: calc(100vw - 24px); text-align: center;
-    }
-    .toast.show { opacity: 1; }
-
-    @media (max-width: 1260px) {
-      .workspace { grid-template-columns: 246px minmax(0, 1fr) 268px; }
-      .profile-title { font-size: 38px; }
-      .brand-role, .brand-divider { display: none; }
-      .band-btn { min-width: 102px; padding: 0 10px; }
-      .map-intro { width: 214px; }
-    }
-
-    @media (max-width: 1050px) {
-      body { overflow-x: hidden; }
-      .masthead {
-        height: auto; min-height: 0;
-        grid-template-columns: 1fr auto;
-        grid-template-rows: 54px 42px;
-      }
-      .brand { grid-column: 1; grid-row: 1; padding: 0 14px; }
-      .brand-name { font-size: 23px; }
-      .brand-role { display: none; }
-      .header-tools { grid-column: 2; grid-row: 1; padding: 0 12px; gap: 8px; }
-      .sheet-tag { display: none; }
-      .mobile-section-btn { display: inline-flex; align-items: center; border: 1px solid var(--ink); background: transparent; height: 28px; padding: 0 8px; font: 600 9.5px var(--font-mono); color: var(--ink); }
-      .band-nav {
-        grid-column: 1 / -1; grid-row: 2; border-left: 0; border-top: 1px solid var(--rule);
-        overflow-x: auto; scrollbar-width: none;
-      }
-      .band-nav::-webkit-scrollbar { display: none; }
-      .band-btn { flex: 1 0 auto; min-width: 124px; flex-direction: row; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; }
-      .workspace {
-        height: auto; min-height: 0; overflow: visible;
-        display: flex; flex-direction: column;
-      }
-      .map-stage {
-        order: 1; height: min(56svh, 510px); min-height: 350px;
-        border-bottom: 1px solid var(--ink); flex: 0 0 auto;
-      }
-      .left-sidebar { display: contents; }
-      .left-sidebar .feature-section { order: 2; border-bottom: 1px solid var(--ink); background: var(--panel); }
-      .left-sidebar .layers-section { order: 4; border-bottom: 1px solid var(--ink); background: var(--panel); padding-bottom: 4px; }
-      .left-sidebar .profile-block { order: 5; padding: 18px 16px 22px; background: var(--panel); }
-      .feature-list { flex-direction: row; overflow-x: auto; scrollbar-width: thin; }
-      .feature-row {
-        flex: 0 0 188px; border-right: 1px solid var(--rule);
-        border-bottom: 0; padding: 11px 10px 10px 11px;
-        grid-template-columns: 20px 1fr; gap: 4px 5px;
-      }
-      .feature-geom { grid-column: 2; justify-self: start; }
-      .layer-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 12px; padding: 7px 16px; }
-      .layer-toggle { border-bottom: 0; padding: 7px 0; gap: 5px; }
-      .profile-title { font-size: 38px; }
-      .profile-bio { max-width: 640px; }
-      .right-sidebar { order: 3; border-left: 0; border-bottom: 1px solid var(--ink); overflow: visible; }
-      .band-key { border-top: 1px solid var(--ink); }
-      .statusbar {
-        position: sticky; bottom: 0;
-        grid-template-columns: 1fr auto; height: 30px;
-      }
-      .statusbar .status-right { display: none; }
-      .statusbar .status-center { text-align: right; }
-      .map-intro { top: 10px; left: 10px; width: 200px; padding: 8px 10px; }
-      .map-intro h2 { font-size: 18px; margin: 3px 0; }
-      .map-intro p { display: none; }
-      .map-controls { top: 10px; right: 10px; }
-      .control-cluster { flex-direction: row; width: auto; }
-      .map-tool-btn { width: 34px; height: 34px; border-bottom: 0; border-right: 1px solid rgba(244,241,233,.2); }
-      .map-tool-btn:last-child { border-right: 0; }
-      .map-tool-btn.zoom-split { width: 34px; }
-      .map-tool-btn .key-letter { display: none; }
-      .season-dock { left: 10px; bottom: 10px; width: min(285px, calc(100% - 120px)); padding: 7px 9px 6px; }
-      .scale-box { right: 10px; bottom: 10px; padding: 6px 8px; min-width: 88px; }
-      .compass { display: none; }
-      .map-status-pill { top: 82px; bottom: auto; max-width: min(320px, calc(100% - 24px)); }
-      .map-key-popover { top: 54px; right: 10px; }
-    }
-
-    @media (max-width: 600px) {
-      .band-btn { flex: 1 1 0; min-width: 0; padding: 0 4px; gap: 3px; }
-      .band-code { font-size: 9px; white-space: nowrap; }
-      .band-name { font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .help-trigger { display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; font-size: 9px; }
-      .map-stage { height: 51svh; min-height: 330px; }
-      .map-intro { width: 158px; }
-      .map-intro .eyebrow { font-size: 8px; letter-spacing: .07em; }
-      .map-intro h2 { font-size: 16px; }
-      .map-controls { gap: 5px; }
-      .tool-cluster { flex-wrap: wrap; max-width: 152px; justify-content: flex-end; }
-      .zoom-cluster { flex-direction: row; align-self: flex-end; }
-      .map-tool-btn { width: 32px; height: 32px; }
-      .map-tool-btn svg { width: 15px; height: 15px; }
-      .map-status-pill { top: 118px; font-size: 9px; padding: 5px 8px; }
-      .season-dock { width: calc(100% - 110px); max-width: 235px; }
-      .season-top { justify-content: flex-end; }
-      .season-top span { display: none; }
-      .season-stops { font-size: 8px; }
-      .season-stop { font-size: 7.5px; }
-      .scale-box { min-width: 82px; }
-      .scale-label { font-size: 8px; }
-      .layer-controls { grid-template-columns: repeat(2, 1fr); gap: 3px 10px; }
-      .feature-row { flex-basis: 168px; }
-      .inspector-head { padding: 14px 16px 0; }
-      .inspector-content { padding: 14px 16px 18px; }
-      .band-key { padding: 14px 16px 18px; }
-      .statusbar { font-size: 8.5px; padding: 0 10px; }
-    }
-
-    @media (max-width: 380px) {
-      .masthead { grid-template-rows: 52px 48px; }
-      .band-btn { flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-      .band-code { font-size: 8px; }
-      .band-name { font-size: 7.5px; max-width: 74px; }
-      .brand { padding: 0 10px; gap: 8px; }
-      .brand-name { font-size: 21px; }
-      .header-tools { padding: 0 8px; gap: 5px; }
-      .mobile-section-btn { padding: 0 6px; font-size: 8.5px; }
-      .map-intro { width: 128px; padding: 7px 8px; }
-      .map-intro h2 { font-size: 14px; }
-      .tool-cluster { max-width: 130px; }
-      .season-dock { width: calc(100% - 96px); max-width: 192px; }
-      .scale-box { min-width: 74px; padding: 5px 6px; }
-      .status-left { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-
-    /* Bilingual resume (top of page) */
-    .resume{max-width:1080px;margin:0 auto;padding:34px 28px 8px}
-    .resume-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px}
-    .lang-toggle{display:flex;border:1px solid var(--ink)}
-    .lang-toggle button{background:transparent;border:0;padding:5px 16px;font:600 12px var(--font-mono);cursor:pointer;color:var(--ink)}
-    .lang-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
-    .resume-body{padding:22px 0 6px;font-size:14px;line-height:1.9}
-    .resume-body[dir="rtl"]{font-family:Vazirmatn,Tahoma,sans-serif}
-    .resume-name{font-family:var(--font-display);font-size:44px;line-height:1.25;font-weight:400}
-    .resume-body[dir="rtl"] .resume-name{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:800;font-size:38px}
-    .resume-role{color:var(--accent);font-weight:700;margin-top:2px}
-    .resume-summary{max-width:820px;margin-top:12px;color:var(--muted)}
-    .resume-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 44px;margin-top:14px}
-    @media(max-width:760px){.resume-cols{grid-template-columns:1fr}}
-    .resume-cols h3{font:600 11px var(--font-mono);letter-spacing:.12em;color:var(--accent);margin:16px 0 6px}
-    .resume-body[dir="rtl"] .resume-cols h3{font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;letter-spacing:0}
-    .resume-cols ul{margin:0;padding-inline-start:18px;color:var(--muted)}
-    .resume-cols li{margin-bottom:6px}
-    .resume-tags{color:var(--muted)}
-    .resume-tags.ai{color:#8a6d1a}
-    .resume-contact a{color:var(--accent)}
-    .resume-demo-note{text-align:center;color:var(--subtle);font:500 11px var(--font-mono);letter-spacing:.08em;margin:26px 0 14px}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#070b12" />
+<meta name="description" content="Mohamad Mahdi Kalantari — Remote Sensing, GeoAI and Precision Agriculture research portfolio." />
+<title>Mohamad Mahdi Kalantari — GeoAI Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet" />
+<style>
+:root {
+  --bg: #070b12;
+  --bg2: #0b1220;
+  --panel: rgba(14, 24, 38, .72);
+  --panel-strong: rgba(15, 27, 42, .94);
+  --line: rgba(154, 190, 213, .16);
+  --line-hot: rgba(82, 231, 201, .38);
+  --text: #edf7fb;
+  --muted: #8da2b5;
+  --soft: #b8c9d5;
+  --mint: #55e7c7;
+  --cyan: #62c9ff;
+  --violet: #a88cff;
+  --amber: #ffc777;
+  --mono: 'DM Mono', monospace;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'Manrope', sans-serif;
+  --max: 1220px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; color: var(--text); background: var(--bg); font-family: var(--body); overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -2; background: radial-gradient(ellipse at 76% 9%, rgba(40,105,133,.18), transparent 36%), radial-gradient(ellipse at 8% 52%, rgba(64,75,145,.12), transparent 34%), linear-gradient(145deg, #080d16, #060910 62%, #09121c); }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 10; opacity: .08; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+::selection { background: rgba(85,231,199,.28); color: white; }
+#particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .75; }
+.cursor-glow { position: fixed; width: 340px; height: 340px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, rgba(59,190,181,.075), transparent 68%); transform: translate(-50%,-50%); transition: opacity .25s; }
+.shell { width: min(var(--max), calc(100% - 56px)); margin: 0 auto; position: relative; z-index: 1; }
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; border-bottom: 1px solid rgba(161,197,218,.1); background: rgba(6,10,17,.72); backdrop-filter: blur(20px); }
+.nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; gap: 12px; align-items: center; min-width: 220px; }
+.brand-mark { width: 34px; height: 34px; border: 1px solid rgba(85,231,199,.55); border-radius: 10px; display: grid; place-items: center; color: var(--mint); font: 700 13px var(--display); background: linear-gradient(145deg, rgba(85,231,199,.16), rgba(98,201,255,.04)); box-shadow: 0 0 24px rgba(85,231,199,.08), inset 0 0 16px rgba(85,231,199,.08); }
+.brand-name { font: 600 13px var(--display); letter-spacing: .05em; }
+.brand-role { display: block; font: 9px var(--mono); color: #7891a6; letter-spacing: .11em; margin-top: 3px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 27px; align-items: center; }
+.nav-links a { color: #91a6b8; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: color .2s; }
+.nav-links a:hover { color: var(--mint); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.status { display: inline-flex; align-items: center; gap: 8px; color: #9bb1c1; font: 9px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.status-dot { height: 6px; width: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); animation: pulse 1.8s infinite; }
+.icon-button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; color: var(--soft); background: rgba(255,255,255,.025); display: grid; place-items: center; cursor: pointer; transition: .2s; }
+.icon-button:hover { border-color: var(--line-hot); color: var(--mint); transform: translateY(-2px); }
+.menu-toggle { display: none; }
+.hero { min-height: 760px; padding: 154px 0 78px; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 25px; position: relative; }
+.hero-copy { padding: 24px 0 40px; position: relative; z-index: 3; }
+.kicker { color: var(--mint); font: 10px var(--mono); letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+.kicker::before { content: ''; width: 34px; height: 1px; background: var(--mint); box-shadow: 0 0 9px var(--mint); }
+h1 { font: 700 clamp(48px, 6.8vw, 86px)/.98 var(--display); letter-spacing: -.075em; margin: 25px 0 14px; }
+h1 .name-muted { color: #91a5b6; font-weight: 500; }
+h1 .name-accent { color: var(--mint); text-shadow: 0 0 32px rgba(85,231,199,.18); }
+.hero-title { font: 500 clamp(15px, 1.7vw, 20px) var(--display); color: #c1d1dc; letter-spacing: -.025em; }
+.hero-title span { color: var(--cyan); }
+.hero-desc { color: var(--muted); font-size: 13px; line-height: 1.95; max-width: 500px; margin: 23px 0 29px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { border: 1px solid transparent; padding: 12px 17px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .22s, box-shadow .22s, border .22s, background .22s; }
+.btn:hover { transform: translateY(-3px); }
+.btn-primary { color: #04120f; background: linear-gradient(110deg, #55e7c7, #83edda); box-shadow: 0 8px 28px rgba(61,211,182,.16); }
+.btn-primary:hover { box-shadow: 0 12px 34px rgba(61,211,182,.28); }
+.btn-ghost { color: #c4d2db; border-color: var(--line); background: rgba(255,255,255,.025); }
+.btn-ghost:hover { border-color: var(--line-hot); color: var(--mint); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 43px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 480px; }
+.meta-item { display: flex; flex-direction: column; gap: 5px; }
+.meta-value { font: 12px var(--display); color: #dce9ee; }
+.meta-label { color: #74899b; font: 8px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.globe-stage { height: 540px; position: relative; perspective: 1200px; isolation: isolate; }
+.globe-frame { position: absolute; inset: 3% -8% 3% -3%; border-radius: 50%; overflow: hidden; transform: rotateY(-10deg) rotateX(3deg); filter: drop-shadow(0 30px 70px rgba(0,0,0,.55)); }
+#globe { position: absolute; inset: 0; background: radial-gradient(circle at 50% 48%, #102e3d, #08111e 64%, transparent 72%); }
+.globe-frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 50%; background: radial-gradient(ellipse at center, transparent 48%, rgba(5,9,16,.1) 66%, #070b12 82%); box-shadow: inset 0 0 80px 25px #070b12; }
+.orbit { position: absolute; border: 1px solid rgba(85,231,199,.16); border-radius: 50%; transform: rotate(-24deg); pointer-events: none; }
+.orbit.one { width: 108%; height: 40%; top: 30%; left: -4%; }
+.orbit.two { width: 86%; height: 28%; top: 36%; left: 7%; transform: rotate(61deg); border-color: rgba(98,201,255,.16); }
+.orbit-node { width: 7px; height: 7px; position: absolute; border-radius: 50%; background: var(--mint); box-shadow: 0 0 18px 5px rgba(85,231,199,.4); top: 20%; right: 18%; }
+.globe-hud { position: absolute; z-index: 4; padding: 12px 14px; border: 1px solid rgba(127,184,203,.19); border-radius: 11px; background: rgba(8,17,28,.65); backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(0,0,0,.2); }
+.hud-top { top: 10%; right: 0; }
+.hud-bottom { bottom: 10%; left: 0; }
+.hud-label { font: 8px var(--mono); color: #7892a6; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 7px; }
+.hud-value { font: 12px var(--display); color: #e2f0f3; }
+.hud-value b { color: var(--mint); font-weight: 600; }
+.hud-coords { font: 9px var(--mono); color: #8ba3b4; margin-top: 5px; }
+.globe-controls { position: absolute; z-index: 5; right: 3%; bottom: 8%; display: flex; flex-direction: column; gap: 7px; }
+.globe-controls button { width: 34px; height: 34px; color: #bdd0dc; border: 1px solid var(--line); background: rgba(7,15,25,.8); border-radius: 9px; cursor: pointer; }
+.globe-controls button:hover { color: var(--mint); border-color: var(--line-hot); }
+.scroll-cue { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 11px; color: #71899a; font: 8px var(--mono); text-transform: uppercase; letter-spacing: .17em; }
+.scroll-cue i { width: 28px; height: 1px; background: #547082; }
+.section { padding: 92px 0; position: relative; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 35px; }
+.section-index { color: var(--mint); font: 9px var(--mono); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 12px; }
+h2 { font: 600 clamp(30px, 4vw, 46px)/1.1 var(--display); letter-spacing: -.055em; margin: 0; }
+.section-lead { max-width: 390px; font-size: 11px; line-height: 1.9; color: var(--muted); margin: 0; }
+.glass { background: linear-gradient(145deg, rgba(22,38,56,.77), rgba(10,18,30,.68)); border: 1px solid var(--line); box-shadow: 0 25px 70px rgba(0,0,0,.19), inset 0 1px rgba(255,255,255,.035); backdrop-filter: blur(18px); }
+.about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; }
+.about-panel { min-height: 300px; border-radius: 18px; padding: 28px; position: relative; overflow: hidden; }
+.about-panel::before { content: ''; position: absolute; width: 300px; height: 300px; right: -135px; bottom: -180px; border: 1px solid rgba(85,231,199,.12); border-radius: 50%; box-shadow: 0 0 0 28px rgba(85,231,199,.02), 0 0 0 58px rgba(85,231,199,.018); }
+.panel-micro { color: var(--mint); font: 9px var(--mono); letter-spacing: .15em; text-transform: uppercase; margin-bottom: 20px; }
+.about-panel h3 { max-width: 530px; font: 500 24px/1.35 var(--display); color: #e9f4f6; margin: 0 0 16px; letter-spacing: -.035em; }
+.about-panel p { max-width: 590px; color: var(--muted); font-size: 11px; line-height: 2; margin: 0; }
+.focus-stack { display: grid; grid-template-rows: repeat(3,1fr); gap: 12px; }
+.focus-card { border-radius: 14px; padding: 17px 19px; display: flex; gap: 16px; align-items: center; transition: .25s; }
+.focus-card:hover { transform: translateX(5px); border-color: var(--line-hot); }
+.focus-icon { flex: 0 0 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(85,231,199,.22); background: rgba(85,231,199,.06); color: var(--mint); border-radius: 12px; }
+.focus-card h4 { font: 600 12px var(--display); margin: 0 0 5px; }
+.focus-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+.project-card { min-height: 270px; border-radius: 17px; padding: 24px; position: relative; overflow: hidden; cursor: pointer; transform-style: preserve-3d; transition: border-color .3s, box-shadow .3s; }
+.project-card:hover { border-color: rgba(85,231,199,.4); box-shadow: 0 28px 70px rgba(0,0,0,.27), 0 0 36px rgba(85,231,199,.05); }
+.project-card::after { content: ''; position: absolute; width: 190px; height: 190px; right: -60px; top: -90px; border-radius: 50%; border: 1px solid rgba(98,201,255,.18); box-shadow: 0 0 0 20px rgba(98,201,255,.025), 0 0 0 42px rgba(98,201,255,.018); pointer-events: none; }
+.project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 37px; }
+.project-number { color: #6b8295; font: 10px var(--mono); }
+.project-type { color: var(--mint); border: 1px solid rgba(85,231,199,.23); background: rgba(85,231,199,.055); border-radius: 20px; padding: 6px 9px; font: 8px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.project-symbol { width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(145deg, rgba(85,231,199,.15), rgba(98,201,255,.05)); border: 1px solid rgba(85,231,199,.2); display: grid; place-items: center; color: var(--mint); margin-bottom: 16px; }
+.project-card h3 { font: 600 20px var(--display); margin: 0 0 9px; letter-spacing: -.035em; }
+.project-card p { color: var(--muted); font-size: 10px; line-height: 1.9; max-width: 470px; margin: 0; }
+.project-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-tags span { font: 8px var(--mono); color: #8fa6b6; border: 1px solid var(--line); padding: 5px 7px; border-radius: 5px; }
+.open-project { color: var(--mint); font: 9px var(--mono); letter-spacing: .1em; white-space: nowrap; }
+.map-shell { border-radius: 20px; overflow: hidden; position: relative; border: 1px solid rgba(109,164,187,.24); background: #0b1723; box-shadow: 0 35px 90px rgba(0,0,0,.35); }
+.map-toolbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 12px 17px; background: rgba(10,19,30,.93); border-bottom: 1px solid var(--line); gap: 15px; position: relative; z-index: 3; }
+.map-title-wrap { display: flex; align-items: center; gap: 13px; }
+.map-live { display: flex; align-items: center; gap: 7px; color: var(--mint); font: 8px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+.map-title { color: #e4f0f3; font: 600 12px var(--display); }
+.map-subtitle { color: #7690a3; font: 8px var(--mono); margin-top: 3px; }
+.map-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.map-actions button { border: 1px solid var(--line); color: #9db2c0; background: rgba(255,255,255,.025); border-radius: 7px; padding: 8px 10px; font: 8px var(--mono); letter-spacing: .07em; text-transform: uppercase; cursor: pointer; transition: .2s; }
+.map-actions button.active, .map-actions button:hover { color: var(--mint); border-color: rgba(85,231,199,.36); background: rgba(85,231,199,.07); }
+.map-view { position: relative; height: 480px; }
+#terrainMap { position: absolute; inset: 0; }
+.map-overlay { position: absolute; z-index: 2; pointer-events: none; left: 18px; bottom: 18px; padding: 12px 14px; border: 1px solid rgba(153,193,210,.2); background: rgba(7,15,24,.78); backdrop-filter: blur(12px); border-radius: 10px; }
+.map-overlay-label { color: #718da1; font: 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.map-overlay-value { color: #d9e9ef; font: 11px var(--display); margin-top: 5px; }
+.map-legend { position: absolute; z-index: 2; right: 18px; bottom: 18px; display: flex; gap: 13px; padding: 10px 12px; border: 1px solid rgba(153,193,210,.16); background: rgba(7,15,24,.75); backdrop-filter: blur(10px); border-radius: 8px; color: #94aabb; font: 8px var(--mono); pointer-events: none; }
+.legend-dot { display: inline-block; width: 6px; height: 6px; background: var(--mint); border-radius: 50%; margin-right: 6px; box-shadow: 0 0 8px var(--mint); }
+.map-foot { display: flex; justify-content: space-between; padding: 12px 17px; color: #74899a; font: 8px var(--mono); letter-spacing: .06em; background: rgba(9,17,27,.96); border-top: 1px solid var(--line); gap: 12px; }
+.map-foot a { color: #9db7c8; text-decoration: underline; text-decoration-color: rgba(157,183,200,.35); }
+.map-error { position: absolute; inset: 0; display: none; place-items: center; text-align: center; color: #a9bfcc; background: radial-gradient(circle at center, #173044, #09131e 70%); padding: 30px; z-index: 1; }
+.map-error strong { display: block; font: 600 16px var(--display); margin-bottom: 9px; }
+.map-error span { font-size: 10px; line-height: 1.8; max-width: 330px; }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.edu-card { padding: 23px; border-radius: 15px; position: relative; overflow: hidden; }
+.edu-card::after { content: 'EDU'; position: absolute; right: 16px; bottom: -13px; color: rgba(166,204,219,.035); font: 700 65px var(--display); }
+.edu-year { color: var(--mint); font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 24px; }
+.edu-card h3 { font: 600 17px var(--display); margin: 0 0 6px; }
+.edu-card p { color: var(--muted); font-size: 10px; margin: 0; }
+.edu-note { margin-top: 15px; color: #8da4b5; font-size: 9px; line-height: 1.8; }
+.tool-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+.tool-chip { padding: 10px 13px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.025); color: #a9bdc9; font: 9px var(--mono); transition: .2s; }
+.tool-chip:hover { color: var(--mint); border-color: var(--line-hot); transform: translateY(-3px); }
+.contact-panel { border-radius: 19px; padding: 34px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px; position: relative; overflow: hidden; }
+.contact-panel::after { content: ''; position: absolute; width: 350px; height: 350px; border-radius: 50%; border: 1px solid rgba(85,231,199,.13); right: -125px; top: -190px; box-shadow: 0 0 0 28px rgba(85,231,199,.018), 0 0 0 58px rgba(85,231,199,.014); }
+.contact-panel h2 { font-size: clamp(27px, 4vw, 42px); }
+.contact-panel p { color: var(--muted); font-size: 11px; line-height: 1.8; max-width: 520px; }
+.contact-links { display: flex; flex-direction: column; gap: 9px; position: relative; z-index: 1; min-width: 190px; }
+.contact-links a { color: #c0d1db; font: 9px var(--mono); border-bottom: 1px solid var(--line); padding: 9px 2px; display: flex; justify-content: space-between; gap: 12px; }
+.contact-links a:hover { color: var(--mint); border-color: var(--line-hot); }
+.footer { padding: 28px 0 35px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: #647d90; font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.footer span:last-child { color: #8ba1b1; }
+.modal { position: fixed; inset: 0; display: none; place-items: center; z-index: 100; padding: 20px; background: rgba(2,7,12,.78); backdrop-filter: blur(12px); }
+.modal.show { display: grid; }
+.modal-card { width: min(620px, 100%); padding: 30px; border-radius: 18px; position: relative; animation: modalIn .25s ease both; }
+.modal-close { position: absolute; right: 18px; top: 18px; }
+.modal-kicker { color: var(--mint); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .15em; }
+.modal-card h3 { font: 600 27px var(--display); margin: 14px 35px 12px 0; }
+.modal-card p { color: var(--muted); font-size: 11px; line-height: 2; }
+.modal-details { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.modal-details span { border: 1px solid var(--line); padding: 7px 9px; color: #a9bdc9; border-radius: 6px; font: 8px var(--mono); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.maplibregl-ctrl-attrib { background: rgba(8,16,26,.75) !important; color: #9ab0c0 !important; }
+.maplibregl-ctrl-attrib a { color: #b9d6e4 !important; }
+.maplibregl-popup-content { background: #0e1b29; color: #e6f3f4; border: 1px solid rgba(85,231,199,.28); border-radius: 10px; box-shadow: 0 15px 45px rgba(0,0,0,.4); font: 11px var(--body); padding: 13px 16px; }
+.maplibregl-popup-content strong { color: var(--mint); display: block; margin-bottom: 5px; font: 600 12px var(--display); }
+.maplibregl-popup-content small { color: #91a9b8; line-height: 1.5; }
+.maplibregl-popup-tip { border-top-color: #0e1b29 !important; border-bottom-color: #0e1b29 !important; }
+@keyframes pulse { 50% { opacity: .35; box-shadow: 0 0 3px var(--mint); } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .nav-links { gap: 15px; }
+  .brand { min-width: unset; }
+  .status { display: none; }
+  .hero { grid-template-columns: 1fr 1fr; min-height: 690px; }
+  .globe-stage { height: 450px; }
+  .hero-meta { gap: 14px; }
+}
+@media (max-width: 680px) {
+  .shell { width: min(100% - 34px, var(--max)); }
+  .nav { height: 66px; }
+  .menu-toggle { display: grid; }
+  .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 24px 22px; background: rgba(6,10,17,.97); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 19px; }
+  .nav-links.open { display: flex; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding: 120px 0 60px; gap: 0; min-height: auto; }
+  .hero-copy { padding: 10px 0 0; }
+  h1 { font-size: clamp(52px, 15vw, 76px); }
+  .globe-stage { height: 370px; margin: 2px -15px 0; }
+  .globe-frame { inset: 0; }
+  .hud-top { right: 2%; top: 5%; }
+  .hud-bottom { left: 2%; bottom: 4%; }
+  .globe-controls { right: 3%; bottom: 5%; }
+  .scroll-cue { display: none; }
+  .section { padding: 67px 0; }
+  .section-head { display: block; }
+  .section-lead { margin-top: 15px; }
+  .about-grid, .project-grid, .edu-grid { grid-template-columns: 1fr; }
+  .about-panel { min-height: 260px; }
+  .focus-stack { grid-template-rows: unset; }
+  .map-toolbar { align-items: flex-start; flex-direction: column; }
+  .map-actions { width: 100%; }
+  .map-view { height: 390px; }
+  .map-foot { flex-direction: column; }
+  .contact-panel { grid-template-columns: 1fr; padding: 25px; }
+  .contact-links { max-width: 300px; }
+  .footer { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media print {
+  body { background: #070b12 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .topbar, #particles, .cursor-glow, .scroll-cue, .globe-controls, .map-actions, .modal { display: none !important; }
+  .shell { width: 100%; }
+  .hero { padding-top: 40px; min-height: auto; }
+  .section { padding: 35px 0; break-inside: avoid; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#mapCanvas">Skip to surface map</a>
+<canvas id="particles"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
 
-  <header class="masthead">
-    <a class="brand" href="#mapStage" aria-label="Mohamad Mahdi Kalantari, Remote Sensing and GIS researcher — jump to surface map">
-      <span class="brand-mark" aria-hidden="true"><i></i></span>
-      <span class="brand-name">Mohamad Mahdi Kalantari</span>
-      <span class="brand-divider" aria-hidden="true"></span>
-      <span class="brand-role">Remote Sensing &amp; GIS</span>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="#home" aria-label="Mohamad Mahdi Kalantari home">
+      <div class="brand-mark">MK</div>
+      <div><div class="brand-name">MOHAMAD MAHDI KALANTARI</div><span class="brand-role">GeoAI / Earth Observation</span></div>
     </a>
-
-    <nav class="band-nav" aria-label="Spectral band composites">
-      <button class="band-btn" type="button" data-band="natural" aria-pressed="true">
-        <span class="band-code">4·3·2</span><span class="band-name">Natural color</span>
-      </button>
-      <button class="band-btn" type="button" data-band="vegetation" aria-pressed="false">
-        <span class="band-code">8·4·3</span><span class="band-name">Vegetation</span>
-      </button>
-      <button class="band-btn" type="button" data-band="swir" aria-pressed="false">
-        <span class="band-code">11·8·4</span><span class="band-name">SWIR / geology</span>
-      </button>
-      <button class="band-btn" type="button" data-band="ndvi" aria-pressed="false">
-        <span class="band-code">(8−4)/(8+4)</span><span class="band-name">NDVI index</span>
-      </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">Profile</a><a href="#research">Research</a><a href="#maps">Geo-spatial</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </nav>
-
-    <div class="header-tools">
-      <span class="sheet-tag">SURFACE SHEET 01<br>PERSONAL TERRITORY</span>
-      <button class="help-trigger" id="helpBtn" type="button">KEYS ?</button>
-      <button class="mobile-section-btn" id="jumpProfileBtn" type="button">PROFILE</button>
+    <div class="nav-right">
+      <span class="status"><i class="status-dot"></i> Research mode</span>
+      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="icon-button" id="printBtn" title="Print / Save PDF" aria-label="Print or save as PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/><path d="M17 11h.01"/></svg></button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <section class="resume" id="resume" aria-label="Resume / رزومه">
-    <div class="resume-head">
-      <span class="eyebrow">RESUME / رزومه</span>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" id="langFa" aria-pressed="true">فارسی</button>
-        <button type="button" id="langEn" aria-pressed="false">English</button>
+<main>
+  <section class="shell hero" id="home">
+    <div class="hero-copy">
+      <div class="kicker">Research portfolio · 2026</div>
+      <h1><span class="name-muted">Mohamad Mahdi</span><br><span class="name-accent">Kalantari.</span></h1>
+      <div class="hero-title">Remote Sensing <span>×</span> GeoAI <span>×</span> Agriculture</div>
+      <p class="hero-desc">Exploring how Earth observation, spectral science and geospatial intelligence can reveal the hidden state of vegetation. Focused on precision agriculture, biophysical parameter retrieval and physically informed remote sensing.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#research">Explore research <span>↗</span></a>
+        <a class="btn btn-ghost" href="#maps">Enter the map lab <span>⌁</span></a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><span class="meta-value">M.Sc. · 2027</span><span class="meta-label">Expected graduation</span></div>
+        <div class="meta-item"><span class="meta-value">University of Tehran</span><span class="meta-label">Current affiliation</span></div>
+        <div class="meta-item"><span class="meta-value">Earth Observation</span><span class="meta-label">Research domain</span></div>
       </div>
     </div>
-
-    <div class="resume-body" id="resumeFa" lang="fa" dir="rtl">
-      <h2 class="resume-name">محمد مهدی کلانتری</h2>
-      <p class="resume-role">پژوهشگر سنجش‌ازدور و GIS | GeoAI و عامل‌های هوش مصنوعی</p>
-      <p class="resume-summary">دانشجوی کارشناسی ارشد سنجش‌ازدور و GIS دانشگاه تهران (رتبه ۵ کنکور ارشد) و دانش‌آموخته جغرافیا با گرایش سنجش‌ازدور و GIS از دانشگاه شهید بهشتی. تخصصم سنجش‌ازدور عمومی است: پردازش تصاویر ماهواره‌ای و سری‌های زمانی، Google Earth Engine، مدل‌های بنیادین زمین‌مشاهده‌ای و زیرساخت داده‌های مکانی. در کنار آن دنبال استفاده درست و مفید از عامل‌های هوش مصنوعی در حوزه خودم هستم؛ برای تصمیم‌سازی و مدیریت بهتر منابع زمین، مثلاً در کشاورزی.</p>
-      <div class="resume-cols">
-        <div>
-          <h3>تحصیلات</h3>
-          <ul>
-            <li>کارشناسی ارشد سنجش‌ازدور و GIS — دانشگاه تهران (در حال تحصیل)؛ پایان‌نامه: یادگیری ماشین هدایت‌شده با فیزیک برای بازیابی آب و کلروفیل کانوپی نیشکر از Sentinel-2 با عدم‌قطعیت کالیبره</li>
-            <li>کارشناسی جغرافیا، گرایش سنجش‌ازدور و GIS — دانشگاه شهید بهشتی</li>
-          </ul>
-          <h3>سوابق</h3>
-          <ul>
-            <li>محقق هوش مصنوعی — آزمایشگاه داده و حکمرانی (D4G)</li>
-            <li>دستیار آموزش Google Earth Engine در دانشگاه</li>
-            <li>پژوهشگر طرح احمدی روشن بنیاد ملی نخبگان (دوره نهم) — سامانه سنجش‌ازدوری WebGIS کشاورزی</li>
-          </ul>
-        </div>
-        <div>
-          <h3>مقالات</h3>
-          <ul>
-            <li><a href="https://ijce.sbu.ac.ir/article_105791.html">مدیریت عدم‌قطعیت در آشکارسازی تغییرات کاربری زمین</a> — IJCE، ۲۰۲۵</li>
-            <li><a href="https://ijce.sbu.ac.ir/article_105954.html">یکپارچه‌سازی فتوگرامتری پهپاد و SDSS برای مدیریت مخاطرات محیطی</a> — IJCE، ۲۰۲۵</li>
-          </ul>
-          <h3>تخصص‌ها</h3>
-          <p class="resume-tags">Remote Sensing &amp; GIS · Google Earth Engine · GeoAI · EO Foundation Models · زیرساخت داده مکانی · Python</p>
-          <p class="resume-tags ai">Agentic Coding · Context Engineering · Agent Harnessing · Skills/MCP · SDD · اجرای مدل‌های محلی</p>
-          <h3>تماس</h3>
-          <p class="resume-contact"><a href="mailto:mahdikalantari555@gmail.com">mahdikalantari555@gmail.com</a> · <a href="https://github.com/Mahdikalantari555">GitHub</a> · <a href="https://www.linkedin.com/in/mohamad-mahdi-kalantari-8a8875380">LinkedIn</a></p>
-        </div>
-      </div>
+    <div class="globe-stage" aria-label="Interactive 3D globe">
+      <div class="orbit one"></div><div class="orbit two"></div><div class="orbit-node"></div>
+      <div class="globe-frame"><div id="globe"></div></div>
+      <div class="globe-hud hud-top"><div class="hud-label">Planetary view</div><div class="hud-value"><b>EARTH</b> / LIVE TILES</div><div class="hud-coords">01 · GLOBAL CONTEXT</div></div>
+      <div class="globe-hud hud-bottom"><div class="hud-label">Research lens</div><div class="hud-value">Spectral intelligence</div><div class="hud-coords">SENTINEL · PROSAIL · GEOAI</div></div>
+      <div class="globe-controls"><button id="globeHome" title="Reset globe">⌂</button><button id="globeZoomIn" title="Zoom in">＋</button><button id="globeZoomOut" title="Zoom out">－</button></div>
     </div>
-
-    <div class="resume-body" id="resumeEn" lang="en" dir="ltr" hidden>
-      <h2 class="resume-name">Mohamad Mahdi Kalantari</h2>
-      <p class="resume-role">Remote Sensing &amp; GIS Researcher | GeoAI &amp; AI Agents</p>
-      <p class="resume-summary">MSc student in Remote Sensing &amp; GIS at the University of Tehran (entrance exam rank 5), BSc in Geography (Remote Sensing &amp; GIS) from Shahid Beheshti University. My specialty is general remote sensing: satellite imagery and time series, Google Earth Engine, Earth-observation foundation models, and spatial data infrastructure. Alongside it, I pursue proper, useful use of AI agents in my own field — for decision-making and better land-resource management, e.g. in agriculture.</p>
-      <div class="resume-cols">
-        <div>
-          <h3>Education</h3>
-          <ul>
-            <li>MSc Remote Sensing &amp; GIS — University of Tehran (in progress); thesis: physics-guided ML retrieval of sugarcane canopy water/chlorophyll from Sentinel-2 with calibrated uncertainty</li>
-            <li>BSc Geography, Remote Sensing &amp; GIS — Shahid Beheshti University</li>
-          </ul>
-          <h3>Experience</h3>
-          <ul>
-            <li>AI researcher — Data &amp; Governance Lab (D4G)</li>
-            <li>Teaching assistant, Google Earth Engine</li>
-            <li>Researcher, Ahmadi Roshan plan (9th period, Bonyad Nokhbegan) — remote-sensing WebGIS for agriculture</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Papers</h3>
-          <ul>
-            <li><a href="https://ijce.sbu.ac.ir/article_105791.html">Managing uncertainty in land-use change detection</a> — IJCE, 2025</li>
-            <li><a href="https://ijce.sbu.ac.ir/article_105954.html">UAV photogrammetry + SDSS for environmental hazard management</a> — IJCE, 2025</li>
-          </ul>
-          <h3>Specialties</h3>
-          <p class="resume-tags">Remote Sensing &amp; GIS · Google Earth Engine · GeoAI · EO Foundation Models · Spatial data infrastructure · Python</p>
-          <p class="resume-tags ai">Agentic Coding · Context Engineering · Agent Harnessing · Skills/MCP · SDD · Local LLMs</p>
-          <h3>Contact</h3>
-          <p class="resume-contact"><a href="mailto:mahdikalantari555@gmail.com">mahdikalantari555@gmail.com</a> · <a href="https://github.com/Mahdikalantari555">GitHub</a> · <a href="https://www.linkedin.com/in/mohamad-mahdi-kalantari-8a8875380">LinkedIn</a></p>
-        </div>
-      </div>
-    </div>
-    <p class="resume-demo-note">↓ دموی تعاملی: پروژه‌ها به‌عنوان عارضه روی صحنه ماهواره‌ای · Interactive demo below: projects as features on a satellite scene</p>
+    <div class="scroll-cue"><i></i> Scroll to explore <i></i></div>
   </section>
 
-  <div class="workspace">
-    <aside class="sidebar left-sidebar" aria-label="Profile, project index, and layers">
-      <section class="profile-block" id="profileBlock">
-        <div class="profile-kicker">
-          <span class="eyebrow">FIELD RECORD / 00</span>
-          <span class="edition">TEHRAN · 2026</span>
-        </div>
-        <h1 class="profile-title">Mohamad Mahdi Kalantari</h1>
-        <p class="profile-role">Remote Sensing &amp; GIS Researcher · GeoAI &amp; AI Agents</p>
-        <p class="profile-bio">MSc student in Remote Sensing &amp; GIS at the University of Tehran (entrance exam rank 5), AI researcher at D4G. I work on general remote sensing — satellite time series, Google Earth Engine, Earth-observation foundation models, spatial data infrastructure — and on using AI agents properly in my own field, for decision-making and better land-resource management, e.g. in agriculture.</p>
-        <nav class="contact-links" aria-label="Contact links">
-          <a href="mailto:mahdikalantari555@gmail.com">mahdikalantari555@gmail.com</a>
-          <a href="https://github.com/Mahdikalantari555">GitHub</a>
-          <a href="https://www.linkedin.com/in/mohamad-mahdi-kalantari-8a8875380">LinkedIn</a>
-        </nav>
-      </section>
-
-      <section class="feature-section" aria-labelledby="featuresHeading">
-        <div class="section-header">
-          <h2 id="featuresHeading" style="margin:0;font:inherit;">01 / Vector features</h2>
-          <span class="section-count" id="featureCount">08</span>
-        </div>
-        <div class="feature-list" id="featureList"></div>
-      </section>
-
-      <section class="layers-section" aria-labelledby="layersHeading">
-        <div class="section-header">
-          <h2 id="layersHeading" style="margin:0;font:inherit;">02 / Layers</h2>
-          <span class="section-count">RASTER + VECTOR</span>
-        </div>
-        <div class="layer-controls">
-          <button class="layer-toggle" type="button" data-layer="features" aria-pressed="true">
-            <span><span class="layer-name">Project features</span><span class="layer-hint">VECTOR OVERLAY</span></span>
-            <span class="toggle-box" aria-hidden="true"></span>
-          </button>
-          <button class="layer-toggle" type="button" data-layer="labels" aria-pressed="true">
-            <span><span class="layer-name">Feature labels</span><span class="layer-hint">ANNOTATIONS</span></span>
-            <span class="toggle-box" aria-hidden="true"></span>
-          </button>
-          <button class="layer-toggle" type="button" data-layer="grid" aria-pressed="true">
-            <span><span class="layer-name">Pixel grid</span><span class="layer-hint">VISIBLE AT HIGH ZOOM</span></span>
-            <span class="toggle-box" aria-hidden="true"></span>
-          </button>
-          <button class="layer-toggle" type="button" data-layer="contours" aria-pressed="true">
-            <span><span class="layer-name">Elevation contours</span><span class="layer-hint">DERIVED SURFACE LINES</span></span>
-            <span class="toggle-box" aria-hidden="true"></span>
-          </button>
-        </div>
-      </section>
-    </aside>
-
-    <main class="map-stage" id="mapStage" aria-label="Interactive satellite surface map">
-      <canvas id="mapCanvas" tabindex="0" role="application" aria-label="Interactive multispectral surface map. Drag to pan, scroll to zoom, press V to identify a project feature, I to inspect a pixel, or M to measure distance. Use arrow keys to pan and plus or minus to zoom." data-tool="identify"></canvas>
-
-      <div class="map-intro">
-        <span class="eyebrow">SURFACE AS INDEX</span>
-        <h2>The terrain is the portfolio.</h2>
-        <p>Projects are vector features. Terrain is a fixed-resolution multispectral raster. Inspect both.</p>
+  <section class="section" id="about">
+    <div class="shell reveal">
+      <div class="section-head">
+        <div><div class="section-index">01 / Profile</div><h2>Science with a spatial point of view.</h2></div>
+        <p class="section-lead">A research profile at the intersection of remote sensing, vegetation science and geospatial computation.</p>
       </div>
-
-      <div class="map-status-pill" id="mapStatusPill" role="status"></div>
-
-      <div class="map-controls" aria-label="Map tools">
-        <div class="control-cluster tool-cluster" role="group" aria-label="Interaction mode">
-          <button class="map-tool-btn" type="button" data-tool="identify" aria-pressed="true" title="Identify feature (V)" aria-label="Identify project feature, shortcut V">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/><circle cx="10" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
-            <span class="key-letter">V</span>
-          </button>
-          <button class="map-tool-btn" type="button" data-tool="sample" aria-pressed="false" title="Sample pixel (I)" aria-label="Inspect raster pixel, shortcut I">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM10 3v14M3 10h14"/><path d="M7 7h6v6H7z" fill="currentColor" stroke="none"/></svg>
-            <span class="key-letter">I</span>
-          </button>
-          <button class="map-tool-btn" type="button" data-tool="measure" aria-pressed="false" title="Measure distance (M)" aria-label="Measure distance on surface, shortcut M">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14L15 4M3 14l-1 3 3-1M15 4l1-2-3 1"/><path d="M6 12l2 2M9 9.5l2 2M12 7l2 2"/></svg>
-            <span class="key-letter">M</span>
-          </button>
-          <button class="map-tool-btn" type="button" id="legendToggle" aria-expanded="false" aria-controls="mapKeyPopover" title="Band legend" aria-label="Toggle map band legend">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v14H3zM8 10h9v7H8z"/><path d="M4.5 6.5h2M4.5 9.5h2M4.5 12.5h2M10 13.5h5"/></svg>
-          </button>
+      <div class="about-grid">
+        <article class="about-panel glass">
+          <div class="panel-micro">The approach</div>
+          <h3>From satellite measurements to meaningful biophysical insight.</h3>
+          <p>I am an MSc student in Remote Sensing at the University of Tehran, working around Earth observation and precision agriculture. My interests include understanding what spectral observations can — and cannot — tell us about vegetation, and using physical models alongside computational methods to make those inferences more interpretable.</p>
+        </article>
+        <div class="focus-stack">
+          <article class="focus-card glass"><div class="focus-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/><circle cx="12" cy="12" r="8.5"/></svg></div><div><h4>Earth Observation</h4><p>Multispectral satellite data and vegetation monitoring.</p></div></article>
+          <article class="focus-card glass"><div class="focus-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19 9 5l4 9 3-6 4 11H4Z"/><path d="M4 19h16"/></svg></div><div><h4>Physical Modelling</h4><p>Radiative transfer, spectral response and parameter retrieval.</p></div></article>
+          <article class="focus-card glass"><div class="focus-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7m-3.5-3.5h7"/></svg></div><div><h4>GeoAI</h4><p>Geospatial data analysis and machine learning applications.</p></div></article>
         </div>
-        <div class="control-cluster zoom-cluster" role="group" aria-label="Zoom controls">
-          <button class="map-tool-btn zoom-split" type="button" id="zoomInBtn" title="Zoom in (+)" aria-label="Zoom in">+</button>
-          <button class="map-tool-btn zoom-split" type="button" id="zoomOutBtn" title="Zoom out (-)" aria-label="Zoom out">−</button>
-          <button class="map-tool-btn zoom-split" type="button" id="resetViewBtn" title="Reset view (0)" aria-label="Reset map view">⌖</button>
-        </div>
-      </div>
-
-      <div class="map-key-popover" id="mapKeyPopover" aria-label="Current band legend">
-        <div class="key-popover-head"><span class="eyebrow">BAND KEY</span><button class="key-close" id="legendCloseBtn" type="button" aria-label="Close legend">×</button></div>
-        <div id="mobileLegendContent"></div>
-      </div>
-
-      <div class="map-tooltip" id="mapTooltip" aria-hidden="true"></div>
-
-      <div class="season-dock" aria-label="Seasonal composite controls">
-        <div class="season-top"><span>TEMPORAL COMPOSITE</span><strong id="seasonReadout">SUMMER / DOY 172</strong></div>
-        <input class="season-range" id="seasonSlider" type="range" min="0" max="3" step="1" value="1" aria-label="Seasonal composite: Spring, Summer, Autumn, Winter">
-        <div class="season-stops">
-          <button class="season-stop" type="button" data-season="0">SPR</button>
-          <button class="season-stop" type="button" data-season="1" aria-current="true">SUM</button>
-          <button class="season-stop" type="button" data-season="2">AUT</button>
-          <button class="season-stop" type="button" data-season="3">WIN</button>
-        </div>
-      </div>
-
-      <div class="compass" aria-hidden="true"><span>N</span></div>
-      <div class="scale-box" aria-hidden="true">
-        <div class="scale-label"><span id="scaleDistance">1 km</span><span id="zoomReadout">1.0×</span></div>
-        <div class="scale-rule" id="scaleRule" style="width:80px;"></div>
-      </div>
-    </main>
-
-    <aside class="sidebar right-sidebar" id="inspectorPanel" aria-label="Feature and pixel inspector">
-      <div class="inspector-head">
-        <div>
-          <span class="eyebrow">03 / LIVE INSPECTOR</span>
-          <h2 id="inspectorHeading">Feature record</h2>
-        </div>
-        <span class="eyebrow" id="inspectorModeCode">VEC / 01</span>
-      </div>
-      <div class="inspector-tabs" role="tablist" aria-label="Inspector source">
-        <button class="inspector-tab" type="button" role="tab" id="tabFeature" aria-selected="true" aria-controls="inspectorContent" data-panel="feature">01 / FEATURE</button>
-        <button class="inspector-tab" type="button" role="tab" id="tabPixel" aria-selected="false" aria-controls="inspectorContent" data-panel="pixel" tabindex="-1">02 / PIXEL</button>
-      </div>
-      <div class="inspector-content" id="inspectorContent" role="tabpanel" aria-labelledby="tabFeature"></div>
-
-      <section class="band-key" aria-label="Active band combination explanation">
-        <span class="eyebrow">04 / BAND INTERPRETATION</span>
-        <div class="band-key-title" id="bandKeyTitle"></div>
-        <p class="band-formula" id="bandFormula"></p>
-        <div class="legend-list" id="desktopLegend"></div>
-        <p class="band-teaching" id="bandTeaching"></p>
-      </section>
-    </aside>
-  </div>
-
-  <footer class="statusbar" aria-label="Map coordinate status">
-    <span class="status-left" id="statusLeft">CRS: LOCAL SURFACE GRID · 24 m / PIXEL · SYNTHETIC SCENE</span>
-    <span class="status-center" id="statusCenter">MOVE CURSOR OVER SURFACE TO READ PIXEL</span>
-    <span class="status-right" id="statusRight">DRAG TO PAN · SCROLL TO ZOOM · V / I / M TOOLS</span>
-  </footer>
-
-  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
-    <div class="dialog-head">
-      <h2 id="helpTitle">Reading this surface</h2>
-      <button class="dialog-close" id="helpCloseBtn" type="button" aria-label="Close guide">×</button>
-    </div>
-    <div class="dialog-body">
-      <p>This site treats a portfolio as a remote-sensing survey. The terrain is a raster made of discrete pixels; each project is an independent vector feature laid over it. Switching bands or seasons changes the raster values, not the project geometry.</p>
-      <div class="keys-grid">
-        <div class="key-row"><span>Pan surface</span><kbd>DRAG / ARROWS</kbd></div>
-        <div class="key-row"><span>Zoom to cursor</span><kbd>SCROLL / + −</kbd></div>
-        <div class="key-row"><span>Identify project</span><kbd>V + CLICK</kbd></div>
-        <div class="key-row"><span>Sample pixel</span><kbd>I + CLICK</kbd></div>
-        <div class="key-row"><span>Measure distance</span><kbd>M + 2 CLICKS</kbd></div>
-        <div class="key-row"><span>Switch bands</span><kbd>1 – 4</kbd></div>
-        <div class="key-row"><span>Switch seasons</span><kbd>[ ]</kbd></div>
-        <div class="key-row"><span>Reset view / clear</span><kbd>0 / ESC</kbd></div>
       </div>
     </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="sr-only" id="liveAnnouncer" aria-live="polite"></div>
-
-  <script>
-    (() => {
-      'use strict';
-
-      // Scene and survey specification
-      const W = 384;
-      const H = 360;
-      const PIXEL_M = 24;
-      const WORLD_W_M = W * PIXEL_M;
-      const WORLD_H_M = H * PIXEL_M;
-      const N_PIXELS = W * H;
-
-      // TEMPLATE DATA: replace bracketed placeholders and edit normalized [u, v] geometry points (0–1 across the raster).
-      const PROJECTS = [
-        // Polygon over the irrigated field block (agricultural zone, lower right)
-        { id: 1, name: 'BioSpectra', description: 'MSc thesis — sugarcane canopy water/chlorophyll from Sentinel-2. The polygon sits on the irrigated fields it measures.', link: 'https://github.com/Mahdikalantari555/biospectra', geometry: 'POLYGON', points: [[.63,.64],[.80,.60],[.87,.74],[.78,.87],[.64,.84],[.59,.73]] },
-        // Point inside a single field near the river delta — a field observation
-        { id: 2, name: 'AgriField', description: 'Field-observation app. One point, inside one field by the delta — exactly where the observer stands.', link: 'https://github.com/Mahdikalantari555/AgriField', geometry: 'POINT', points: [[.52,.78]] },
-        // Polygon over the large city — population / geographic WebGIS
-        { id: 3, name: 'PGIS', description: 'WebGIS for population and geographic information. The polygon covers the city whose people it maps.', link: 'https://github.com/Mahdikalantari555/PGIS', geometry: 'POLYGON', points: [[.66,.26],[.78,.24],[.83,.33],[.79,.42],[.67,.42],[.63,.33]] },
-        // Line following the highway down the right side of the scene
-        { id: 4, name: 'RoadScope', description: 'Urban incident analysis. The line follows the highway it watches.', link: 'https://github.com/Mahdikalantari555/RoadScope', geometry: 'LINESTRING', points: [[.854,.06],[.827,.18],[.789,.30],[.760,.42],[.749,.54],[.753,.66],[.751,.78],[.732,.90]] },
-        // Line following the river — data flowing from source to delta
-        { id: 5, name: 'GeoDataEngine', description: 'Earth-observation data infrastructure. The line follows the river: data flowing from source to delta.', link: 'https://github.com/Mahdikalantari555/GeoDataEngine', geometry: 'LINESTRING', points: [[.68,.05],[.60,.18],[.52,.30],[.45,.44],[.41,.56],[.42,.70],[.40,.84],[.34,.95]] },
-        // Line through the field block — irrigation channels / capillaries
-        { id: 6, name: 'Capillary', description: 'Geospatial infrastructure in Blood. The line runs through the fields like the irrigation channels it is named for.', link: 'https://github.com/Mahdikalantari555/capillary', geometry: 'LINESTRING', points: [[.56,.58],[.63,.66],[.70,.72],[.77,.80],[.83,.88]] },
-        // Polygon spanning city + farmland — the decision-support territory
-        { id: 7, name: 'GeoMind', description: 'Remote-sensing agent for spatial decision support. Its territory spans the city and the farmland it reasons over.', link: 'https://github.com/Mahdikalantari555/GeoMind', geometry: 'POLYGON', points: [[.55,.40],[.90,.38],[.92,.90],[.55,.90]] },
-        // Point in the mountain forest — a cloudy time-series pixel
-        { id: 8, name: 'BloodJEPA', description: 'Filling Landsat time-series gaps. The point sits in the cloudy mountain forest, where gaps happen.', link: 'https://github.com/Mahdikalantari555/BloodJEPA', geometry: 'POINT', points: [[.24,.17]] },
-        // Point in the small town — the research station
-        { id: 9, name: 'BloodTorch', description: 'CPU tensor engine with autograd, built in Blood. Marked at the small town — the workshop, not the field.', link: 'https://github.com/Mahdikalantari555/BloodTorch', geometry: 'POINT', points: [[.43,.47]] },
-        // Point inside the city — the library / documentation desk
-        { id: 10, name: 'Liara Docs Bot', description: 'Persian documentation assistant built on RAG. A point in the city, at the library desk.', link: 'https://github.com/Mahdikalantari555/liara_assistant', geometry: 'POINT', points: [[.71,.31]] }
-      ];
-
-      const SEASONS = [
-        { short: 'SPR', name: 'SPRING / DOY 060', doy: '060' },
-        { short: 'SUM', name: 'SUMMER / DOY 172', doy: '172' },
-        { short: 'AUT', name: 'AUTUMN / DOY 274', doy: '274' },
-        { short: 'WIN', name: 'WINTER / DOY 350', doy: '350' }
-      ];
-
-      const BANDS = {
-        natural: {
-          code: '4·3·2',
-          title: 'B4 RED · B3 GREEN · B2 BLUE',
-          formula: 'R ← B4 (665 nm)   G ← B3 (560 nm)   B ← B2 (490 nm)',
-          teaching: 'True color maps visible red, green, and blue reflectance to RGB. Healthy foliage absorbs red and looks dark olive-green, while exposed soil and rock appear brighter.',
-          legend: [
-            { color: '#243829', label: 'Dense canopy', code: 'HIGH NIR' },
-            { color: '#6e7850', label: 'Grass / shrubs', code: 'MIXED' },
-            { color: '#b19a6c', label: 'Bare soil / crops', code: 'EXPOSED' },
-            { color: '#253834', label: 'Open water', code: 'DARK' }
-          ]
-        },
-        vegetation: {
-          code: '8·4·3',
-          title: 'B8 NIR · B4 RED · B3 GREEN',
-          formula: 'R ← B8 (842 nm NIR)   G ← B4 (665 nm)   B ← B3 (560 nm)',
-          teaching: 'False-color vegetation puts near-infrared in the red channel. Healthy plants reflect NIR strongly, so forests glow red even though they look green in natural color.',
-          legend: [
-            { color: '#b94332', label: 'Healthy vegetation', code: 'HIGH NIR' },
-            { color: '#b78447', label: 'Active cropland', code: 'SEASONAL' },
-            { color: '#778584', label: 'Rock / urban', code: 'LOW NIR' },
-            { color: '#182326', label: 'Water', code: 'ABSORBS NIR' }
-          ]
-        },
-        swir: {
-          code: '11·8·4',
-          title: 'B11 SWIR · B8 NIR · B4 RED',
-          formula: 'R ← B11 (1610 nm SWIR)   G ← B8 (842 nm NIR)   B ← B4 (665 nm)',
-          teaching: 'Shortwave infrared is sensitive to water in leaves and minerals in rock. Moist vegetation darkens in SWIR; dry soil and built surfaces often separate from wet ground.',
-          legend: [
-            { color: '#3e7653', label: 'Moist vegetation', code: 'LOW SWIR' },
-            { color: '#9a8a55', label: 'Dry vegetation', code: 'HIGHER SWIR' },
-            { color: '#b58b67', label: 'Bare rock / urban', code: 'MINERAL' },
-            { color: '#1c2525', label: 'Open water', code: 'ABSORBED' }
-          ]
-        },
-        ndvi: {
-          code: '(8−4)/(8+4)',
-          title: 'NORMALIZED DIFFERENCE VEGETATION INDEX',
-          formula: 'NDVI = (B8 NIR − B4 RED) / (B8 NIR + B4 RED)',
-          teaching: 'A spectral ratio from −1 to +1, not a photograph. Dense green canopy yields high positive values; water, bare rock, and urban surfaces sit near zero or below.',
-          legend: [
-            { color: '#d9d28e', label: '0.55+ dense vegetation', code: 'HIGH' },
-            { color: '#91a35a', label: '0.25–0.55 vegetation', code: 'MODERATE' },
-            { color: '#7d7b68', label: '0.00–0.25 sparse', code: 'LOW' },
-            { color: '#27312e', label: '< 0.00 water / bare', code: 'NON-VEG' }
-          ]
-        }
-      };
-
-      // Deterministic procedural multispectral scene
-      const elevation = new Float32Array(N_PIXELS);
-      const landcover = new Uint8Array(N_PIXELS);
-      const bandData = Array.from({ length: 4 }, () => Array.from({ length: 5 }, () => new Uint8Array(N_PIXELS))); // B2, B3, B4, B8, B11
-      const compositeCache = new Map();
-
-      const clamp = (v, lo, hi) => v < lo ? lo : (v > hi ? hi : v);
-      const lerp = (a, b, t) => a + (b - a) * t;
-      const smoothstep = (a, b, x) => {
-        const t = clamp((x - a) / (b - a), 0, 1);
-        return t * t * (3 - 2 * t);
-      };
-
-      function hash2(ix, iy) {
-        let n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263);
-        n = Math.imul(n ^ (n >>> 13), 1274126177);
-        return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
-      }
-
-      function valueNoise(x, y) {
-        const ix = Math.floor(x), iy = Math.floor(y);
-        const fx = x - ix, fy = y - iy;
-        const ux = fx * fx * (3 - 2 * fx);
-        const uy = fy * fy * (3 - 2 * fy);
-        const a = hash2(ix, iy), b = hash2(ix + 1, iy);
-        const c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
-        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-      }
-
-      function fbm(x, y, octaves) {
-        let sum = 0, amp = .54, freq = 1, norm = 0;
-        for (let o = 0; o < octaves; o++) {
-          sum += valueNoise(x * freq, y * freq) * amp;
-          norm += amp;
-          freq *= 2.04;
-          amp *= .49;
-        }
-        return sum / norm;
-      }
-
-      // Five-band crop reflectances [B2 blue, B3 green, B4 red, B8 NIR, B11 SWIR]
-      // for each season and field class. Defined once, outside the pixel loop.
-      const CROP_PALETTES = [
-        [[148,120,85,98,116],[66,91,48,137,62],[154,132,89,101,109],[132,114,86,97,110],[84,100,58,118,77]],
-        [[55,92,45,151,61],[142,121,69,89,108],[52,84,42,138,55],[91,112,54,125,74],[160,132,72,92,112]],
-        [[164,132,76,86,116],[80,96,53,115,77],[139,114,72,83,104],[67,88,47,129,66],[149,112,70,82,109]],
-        [[145,131,105,117,119],[134,121,98,109,113],[121,116,99,108,108],[155,138,111,124,121],[128,124,104,115,111]]
-      ];
-
-      function mixSpectrum(target, signature, weight) {
-        const w = clamp(weight, 0, 1);
-        if (w <= 0) return;
-        for (let b = 0; b < 5; b++) target[b] += (signature[b] - target[b]) * w;
-      }
-
-      function buildTerrain() {
-        const base = [0, 0, 0, 0, 0];
-        const target = [0, 0, 0, 0, 0];
-        for (let y = 0; y < H; y++) {
-          const v = y / (H - 1);
-          for (let x = 0; x < W; x++) {
-            const u = x / (W - 1);
-            const i = y * W + x;
-            const macro = fbm(u * 5.4 + 3.7, v * 5.4 + 8.1, 4);
-            const detail = fbm(u * 20 + 11.2, v * 20 + 5.6, 3);
-            const grain = hash2(x + 97, y + 211);
-
-            // Northwest folded uplands and central ridge
-            const mountainZone = smoothstep(.74, .16, u + .42 * v + .13 * (macro - .5));
-            const ridge = 1 - Math.abs(Math.sin((u * 1.15 - v * .88) * 10.5 + macro * 2.8));
-            const ridgeSharp = Math.pow(ridge, 2.2);
-            const elev = clamp(.16 + mountainZone * (.34 + .39 * ridgeSharp) + (macro - .5) * .27 + (detail - .5) * .09, .02, .99);
-            elevation[i] = elev;
-
-            // Southwestern sea, meandering river, and delta distributaries
-            const coastX = .29 - .09 * v + .055 * Math.sin(v * 6.4 + 1.0) + .032 * Math.sin(v * 13.2) + .035 * (macro - .5);
-            const sea = smoothstep(coastX + .032, coastX - .018, u) * smoothstep(.30, .49, v);
-            const riverCenter = .63 - .32 * v + .074 * Math.sin(v * 9.1 + .6) + .022 * Math.sin(v * 20.5);
-            const riverWidth = .012 + .013 * v + .028 * smoothstep(.72, 1.0, v);
-            const river = smoothstep(riverWidth * 1.7, riverWidth * .58, Math.abs(u - riverCenter));
-            const deltaA = smoothstep(.66, .77, v) * smoothstep(.011, .003, Math.abs(u - (riverCenter - (v - .72) * .62 + .013 * Math.sin(v * 21))));
-            const deltaB = smoothstep(.69, .79, v) * smoothstep(.010, .003, Math.abs(u - (riverCenter + (v - .72) * .40 + .012 * Math.cos(v * 17))));
-            const tributaryDist = Math.abs(v - (.26 + (u - .22) * .36 + .026 * Math.sin(u * 16)));
-            const tributary = smoothstep(.012, .004, tributaryDist) * smoothstep(.14, .24, u) * smoothstep(.58, .45, u) * smoothstep(.55, .40, elev);
-            const water = clamp(Math.max(sea, river, deltaA, deltaB, tributary * .85), 0, 1);
-
-            const wetFringe = Math.max(
-              smoothstep(.13, .025, Math.abs(u - riverCenter) - riverWidth) * smoothstep(.38, .64, v),
-              smoothstep(.095, .01, Math.abs(u - coastX)) * smoothstep(.36, .55, v),
-              smoothstep(.08, .01, Math.abs(u - (riverCenter - (v - .72) * .62))) * smoothstep(.68, .8, v)
-            );
-            const wetland = clamp(wetFringe * (1 - water * .85), 0, 1);
-
-            // Agricultural grid in the southeastern lowlands
-            const agZone = smoothstep(.38, .53, u) * smoothstep(.40, .55, v) * (1 - smoothstep(.52, .76, elev));
-            const du = u - .70, dv = v - .62;
-            const ru = du * .94 + dv * .34;
-            const rv = -du * .34 + dv * .94;
-            const fu = (ru + .5) / .074;
-            const fv = (rv + .5) / .074;
-            const cellU = Math.floor(fu), cellV = Math.floor(fv);
-            const edgeDist = Math.min(fu - cellU, 1 - (fu - cellU), fv - cellV, 1 - (fv - cellV));
-            const fieldBorder = 1 - smoothstep(.018, .065, edgeDist);
-            const fieldType = Math.min(4, Math.floor(hash2(cellU + 41, cellV + 83) * 5));
-
-            // Compact urban settlement and secondary town
-            const urbanRadius1 = Math.hypot((u - .73) / .15, (v - .34) / .125) + (detail - .5) * .18;
-            const urbanRadius2 = Math.hypot((u - .43) / .075, (v - .47) / .065) + (detail - .5) * .15;
-            const urban = clamp(Math.max(1 - smoothstep(.67, 1.15, urbanRadius1), (1 - smoothstep(.65, 1.1, urbanRadius2)) * .82), 0, 1);
-            const streetU = Math.abs(((ru * 36) % 1 + 1) % 1 - .5);
-            const streetV = Math.abs(((rv * 36) % 1 + 1) % 1 - .5);
-            const street = (streetU > .455 || streetV > .455) ? 1 : 0;
-
-            // Regional road corridors tie the settlement, farms, and upland pass together.
-            const highwayX = .84 - .14 * v + .022 * Math.sin(v * 8.2 + 1.1);
-            const valleyRoadY = .39 - .045 * u + .024 * Math.sin(u * 7.6 + .4);
-            const roadMask = clamp(Math.max(
-              smoothstep(.020, .009, Math.abs(u - highwayX)) * smoothstep(.02, .12, v) * smoothstep(.98, .88, v),
-              smoothstep(.008, .003, Math.abs(v - valleyRoadY)) * smoothstep(.22, .33, u) * smoothstep(.94, .85, u)
-            ), 0, 1);
-
-            const rock = clamp(smoothstep(.48, .72, elev + ridgeSharp * mountainZone * .17) * (1 - agZone * .8) * (1 - urban * .85) * (1 - water), 0, 1);
-            const forest = clamp(smoothstep(.38, .71, macro * .58 + detail * .28 + .16 + mountainZone * .27 + wetland * .15 - agZone * .68 - urban * .88 - rock * .36), 0, 1);
-            const crop = clamp(agZone * (1 - water) * (1 - urban * .92), 0, 1);
-
-            // Five spectral bands blended by continuous land-cover fractions.
-            base[0] = 91 + detail * 12; base[1] = 110 + detail * 12; base[2] = 67 + detail * 10;
-            base[3] = 105 + detail * 13; base[4] = 86 + detail * 11;
-            mixSpectrum(base, [38 + detail * 10, 75 + detail * 12, 41 + detail * 9, 160 + detail * 20, 49 + detail * 10], forest);
-            mixSpectrum(base, [126 + ridgeSharp * 20, 119 + ridgeSharp * 17, 102 + ridgeSharp * 12, 80 + detail * 12, 128 + detail * 14], rock);
-            mixSpectrum(base, [51 + detail * 8, 82 + detail * 10, 51 + detail * 8, 128 + detail * 15, 55 + detail * 9], wetland * .72);
-            mixSpectrum(base, water > .55
-              ? [29 + detail * 7, 45 + detail * 9, 39 + detail * 7, 12 + detail * 4, 10 + detail * 4]
-              : [62 + detail * 7, 81 + detail * 9, 73 + detail * 7, 28 + detail * 6, 26 + detail * 6], water);
-            mixSpectrum(base, street && urban > .28
-              ? [148, 145, 134, 71, 146]
-              : [107 + grain * 22, 108 + grain * 20, 101 + grain * 19, 72 + grain * 9, 124 + grain * 16], urban * .94);
-
-            const seasonalForestWeight = forest * (1 - crop * .7) * (1 - water);
-            const autumnShift = seasonalForestWeight * (.4 + .6 * hash2(cellU + 9, cellV + 5));
-            const seasonGrain = (grain - .5) * 13;
-            for (let s = 0; s < 4; s++) {
-              for (let b = 0; b < 5; b++) target[b] = base[b];
-              if (crop > 0) {
-                const field = CROP_PALETTES[s][fieldType];
-                target[0] += (field[0] - fieldBorder * 22 - target[0]) * crop;
-                target[1] += (field[1] - fieldBorder * 22 - target[1]) * crop;
-                target[2] += (field[2] - fieldBorder * 20 - target[2]) * crop;
-                target[3] += (field[3] - fieldBorder * 19 - target[3]) * crop;
-                target[4] += (field[4] - fieldBorder * 12 - target[4]) * crop;
-              }
-              if (roadMask > 0) { // asphalt on top of every cover type, incl. fields
-                const road = [54, 53, 52, 48, 74]; // dark asphalt, unmistakable against fields
-                for (let b = 0; b < 5; b++) target[b] += (road[b] - target[b]) * roadMask * .95;
-              }
-              if (s === 0) {
-                target[0] += seasonalForestWeight * 11; target[2] += seasonalForestWeight * 7;
-                target[3] -= seasonalForestWeight * 36; target[4] += seasonalForestWeight * 15;
-              } else if (s === 2) {
-                target[0] += autumnShift * 36; target[1] += autumnShift * 13; target[3] -= autumnShift * 54; target[4] += autumnShift * 19;
-              } else if (s === 3) {
-                target[0] += seasonalForestWeight * 35; target[1] += seasonalForestWeight * 11;
-                target[3] -= seasonalForestWeight * 62; target[4] += seasonalForestWeight * 29;
-              }
-              for (let b = 0; b < 5; b++) {
-                bandData[s][b][i] = Math.round(clamp(target[b] + seasonGrain, 5, 245));
-              }
-            }
-
-            // Dominant land-cover category for display
-            const built = Math.max(urban, roadMask);
-            const classWeights = [water * 1.4, wetland * .85, forest * (1 - crop) * 1.05, crop * 1.15, built * 1.3, rock * 1.05, 1 - Math.max(water, wetland, forest, crop, built, rock)];
-            let dominant = 3, maxWeight = -1;
-            for (let c = 0; c < classWeights.length; c++) {
-              if (classWeights[c] > maxWeight) { maxWeight = classWeights[c]; dominant = c; }
-            }
-            landcover[i] = dominant;
-          }
-        }
-
-        // Directional hillshade from elevation
-        for (let y = 0; y < H; y++) {
-          for (let x = 0; x < W; x++) {
-            const i = y * W + x;
-            const dx = elevation[y * W + Math.min(W - 1, x + 1)] - elevation[y * W + Math.max(0, x - 1)];
-            const dy = elevation[Math.min(H - 1, y + 1) * W + x] - elevation[Math.max(0, y - 1) * W + x];
-            const shade = clamp(.94 - dx * 4.3 - dy * 2.5, .75, 1.16);
-            const ridgeHighlight = elevation[i] > .62 ? (elevation[i] - .62) * 24 : 0;
-            const waterMask = bandData[1][3][i] < 32;
-            for (let s = 0; s < 4; s++) {
-              for (let b = 0; b < 5; b++) {
-                const shaded = bandData[s][b][i] * (waterMask ? lerp(1, shade, .25) : shade) + ridgeHighlight * (b < 3 ? .55 : .2);
-                bandData[s][b][i] = Math.round(clamp(shaded, 4, 250));
-              }
-            }
-          }
-        }
-      }
-
-      const LANDCOVER_LABELS = ['Open water', 'Wetland', 'Forest / canopy', 'Grass / shrub', 'Cropland', 'Built / urban', 'Bare rock'];
-
-      function ndviAt(season, i) {
-        const nir = bandData[season][3][i];
-        const red = bandData[season][2][i];
-        return (nir - red) / Math.max(1, nir + red);
-      }
-
-      function pixelRGB(season, bandMode, i) {
-        const b2 = bandData[season][0][i];
-        const b3 = bandData[season][1][i];
-        const b4 = bandData[season][2][i];
-        const b8 = bandData[season][3][i];
-        const b11 = bandData[season][4][i];
-        if (bandMode === 'vegetation') return [b8, b4, b3];
-        if (bandMode === 'swir') return [b11, b8, b4];
-        if (bandMode === 'ndvi') return ndviColor(ndviAt(season, i));
-        return [b4, b3, b2];
-      }
-
-      const NDVI_STOPS = [
-        [-.35, [32, 43, 40]],
-        [-.02, [64, 70, 62]],
-        [.12, [130, 127, 105]],
-        [.32, [151, 165, 92]],
-        [.62, [226, 214, 132]]
-      ];
-
-      function ndviColor(v) {
-        if (v <= NDVI_STOPS[0][0]) return NDVI_STOPS[0][1];
-        for (let i = 1; i < NDVI_STOPS.length; i++) {
-          if (v <= NDVI_STOPS[i][0]) {
-            const a = NDVI_STOPS[i - 1], b = NDVI_STOPS[i];
-            const t = (v - a[0]) / (b[0] - a[0]);
-            return [
-              Math.round(lerp(a[1][0], b[1][0], t)),
-              Math.round(lerp(a[1][1], b[1][1], t)),
-              Math.round(lerp(a[1][2], b[1][2], t))
-            ];
-          }
-        }
-        return NDVI_STOPS[NDVI_STOPS.length - 1][1];
-      }
-
-      function getCompositeCanvas(season, mode) {
-        const key = season + ':' + mode;
-        if (compositeCache.has(key)) return compositeCache.get(key);
-        const c = document.createElement('canvas');
-        c.width = W; c.height = H;
-        const ctx = c.getContext('2d');
-        const img = ctx.createImageData(W, H);
-        const d = img.data;
-        for (let i = 0, p = 0; i < N_PIXELS; i++, p += 4) {
-          const rgb = pixelRGB(season, mode, i);
-          d[p] = rgb[0]; d[p + 1] = rgb[1]; d[p + 2] = rgb[2]; d[p + 3] = 255;
-        }
-        ctx.putImageData(img, 0, 0);
-        compositeCache.set(key, c);
-        return c;
-      }
-
-      function buildContourCanvas() {
-        const c = document.createElement('canvas');
-        c.width = W * 2; c.height = H * 2;
-        const ctx = c.getContext('2d');
-        ctx.scale(2, 2);
-        ctx.strokeStyle = 'rgba(247,242,228,0.42)';
-        ctx.lineWidth = .34;
-        const levels = [.30, .40, .50, .60, .70, .80];
-        for (let li = 0; li < levels.length; li++) {
-          const level = levels[li];
-          ctx.beginPath();
-          for (let y = 1; y < H - 1; y++) {
-            for (let x = 1; x < W - 1; x++) {
-              const a = elevation[y * W + x];
-              const b = elevation[y * W + x + 1];
-              const cc = elevation[(y + 1) * W + x + 1];
-              const d = elevation[(y + 1) * W + x];
-              const edges = [];
-              if ((a < level) !== (b < level)) edges.push([x + (level - a) / (b - a), y]);
-              if ((b < level) !== (cc < level)) edges.push([x + 1, y + (level - b) / (cc - b)]);
-              if ((cc < level) !== (d < level)) edges.push([x + 1 - (level - cc) / (d - cc), y + 1]);
-              if ((d < level) !== (a < level)) edges.push([x, y + 1 - (level - d) / (a - d)]);
-              for (let k = 0; k + 1 < edges.length; k += 2) {
-                ctx.moveTo(edges[k][0], edges[k][1]);
-                ctx.lineTo(edges[k + 1][0], edges[k + 1][1]);
-              }
-            }
-          }
-          ctx.stroke();
-        }
-        return c;
-      }
-
-      buildTerrain();
-      const contourCanvas = buildContourCanvas();
-
-      function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-      }
-
-      // Geometry helpers
-      function centroid(feature) {
-        if (feature.geometry === 'POINT') return feature.points[0];
-        let sx = 0, sy = 0;
-        for (const pt of feature.points) { sx += pt[0]; sy += pt[1]; }
-        return [sx / feature.points.length, sy / feature.points.length];
-      }
-
-      function pointInPolygon(x, y, pts) {
-        let inside = false;
-        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-          const xi = pts[i][0], yi = pts[i][1];
-          const xj = pts[j][0], yj = pts[j][1];
-          const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi);
-          if (intersect) inside = !inside;
-        }
-        return inside;
-      }
-
-      function distToSegment(px, py, ax, ay, bx, by) {
-        const vx = bx - ax, vy = by - ay;
-        const wx = px - ax, wy = py - ay;
-        const lenSq = vx * vx + vy * vy || 1e-9;
-        const t = clamp((wx * vx + wy * vy) / lenSq, 0, 1);
-        return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
-      }
-
-      function hitFeature(u, v) {
-        for (let k = PROJECTS.length - 1; k >= 0; k--) {
-          const f = PROJECTS[k];
-          if (f.geometry === 'POLYGON' && pointInPolygon(u, v, f.points)) return f;
-          if (f.geometry === 'POINT' && Math.hypot((u - f.points[0][0]) * W, (v - f.points[0][1]) * H) < 11 / Math.max(.7, state.scale)) return f;
-          if (f.geometry === 'LINESTRING') {
-            for (let i = 0; i < f.points.length - 1; i++) {
-              const a = f.points[i], b = f.points[i + 1];
-              if (distToSegment(u, v, a[0], a[1], b[0], b[1]) * W < 10 / Math.max(.7, state.scale)) return f;
-            }
-          }
-        }
-        return null;
-      }
-
-      // Application state
-      const state = {
-        band: 'natural',
-        season: 1,
-        tool: 'identify',
-        panel: 'feature',
-        selectedFeatureId: 4,
-        selectedPixel: { x: Math.round(.74 * W), y: Math.round(.61 * H), locked: true },
-        hoverPixel: null,
-        hoverFeatureId: null,
-        layers: { features: true, labels: true, grid: true, contours: true },
-        scale: 2,
-        fitScale: 2,
-        panX: 0,
-        panY: 0,
-        viewW: 800,
-        viewH: 700,
-        measurePoints: []
-      };
-
-      const canvas = document.getElementById('mapCanvas');
-      const ctx = canvas.getContext('2d');
-      const mapStage = document.getElementById('mapStage');
-      const tooltip = document.getElementById('mapTooltip');
-      const statusCenter = document.getElementById('statusCenter');
-      const liveAnnouncer = document.getElementById('liveAnnouncer');
-      let renderQueued = false;
-
-      function worldToScreen(u, v) {
-        return [state.panX + (state.viewW - W * state.scale) / 2 + u * W * state.scale, state.panY + (state.viewH - H * state.scale) / 2 + v * H * state.scale];
-      }
-
-      function screenToWorld(sx, sy) {
-        const ox = state.panX + (state.viewW - W * state.scale) / 2;
-        const oy = state.panY + (state.viewH - H * state.scale) / 2;
-        return [(sx - ox) / (W * state.scale), (sy - oy) / (H * state.scale)];
-      }
-
-      function resizeMap(preserveZoom = true) {
-        const rect = mapStage.getBoundingClientRect();
-        const oldFit = state.fitScale;
-        const oldZoom = state.scale / (oldFit || 1);
-        state.viewW = Math.max(1, rect.width);
-        state.viewH = Math.max(1, rect.height);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(state.viewW * dpr);
-        canvas.height = Math.round(state.viewH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const margin = window.innerWidth <= 1050 ? 14 : 28;
-        state.fitScale = Math.min((state.viewW - margin) / W, (state.viewH - margin) / H);
-        if (!preserveZoom) {
-          state.scale = state.fitScale;
-          state.panX = 0; state.panY = 0;
-        } else if (oldFit > 0) {
-          state.scale = clamp(state.fitScale * oldZoom, state.fitScale * .85, state.fitScale * 8.5);
-        }
-        scheduleRender();
-      }
-
-      function zoomAt(factor, sx = state.viewW / 2, sy = state.viewH / 2) {
-        const before = screenToWorld(sx, sy);
-        const next = clamp(state.scale * factor, state.fitScale * .85, state.fitScale * 8.5);
-        state.scale = next;
-        const baseX = (state.viewW - W * next) / 2;
-        const baseY = (state.viewH - H * next) / 2;
-        state.panX = sx - before[0] * W * next - baseX;
-        state.panY = sy - before[1] * H * next - baseY;
-        scheduleRender();
-      }
-
-      function clampPan() {
-        const drawnW = W * state.scale, drawnH = H * state.scale;
-        const maxX = Math.max(0, (drawnW - state.viewW) / 2 + state.viewW * .35);
-        const maxY = Math.max(0, (drawnH - state.viewH) / 2 + state.viewH * .35);
-        state.panX = clamp(state.panX, -maxX, maxX);
-        state.panY = clamp(state.panY, -maxY, maxY);
-      }
-
-      function scheduleRender() {
-        if (renderQueued) return;
-        renderQueued = true;
-        requestAnimationFrame(() => { renderQueued = false; renderMap(); });
-      }
-
-      function drawPolygon(feature, isActive, isHover) {
-        const pts = feature.points.map(p => worldToScreen(p[0], p[1]));
-        ctx.beginPath();
-        pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-        ctx.closePath();
-        ctx.fillStyle = isActive ? 'rgba(255, 121, 85, .24)' : (isHover ? 'rgba(255,255,255,.20)' : 'rgba(255,255,255,.075)');
-        ctx.fill();
-        ctx.lineJoin = 'miter';
-        ctx.setLineDash([]);
-        ctx.strokeStyle = 'rgba(17,22,18,.85)';
-        ctx.lineWidth = isActive ? 4.5 : 3.4;
-        ctx.stroke();
-        ctx.setLineDash(isActive ? [] : [6, 4]);
-        ctx.strokeStyle = isActive ? '#ff7955' : (isHover ? '#ffffff' : 'rgba(246,243,234,.92)');
-        ctx.lineWidth = isActive ? 2.2 : 1.35;
-        ctx.stroke();
-        ctx.setLineDash([]);
-        if (isActive) {
-          ctx.fillStyle = '#ff7955';
-          ctx.strokeStyle = '#151a17';
-          ctx.lineWidth = 1;
-          for (const p of pts) {
-            ctx.fillRect(p[0] - 3, p[1] - 3, 6, 6);
-            ctx.strokeRect(p[0] - 3, p[1] - 3, 6, 6);
-          }
-        }
-      }
-
-      function drawPoint(feature, isActive, isHover) {
-        const p = worldToScreen(feature.points[0][0], feature.points[0][1]);
-        const r = isActive ? 8 : 6;
-        ctx.fillStyle = isActive ? '#ff7955' : '#f4f1e9';
-        ctx.strokeStyle = '#151a17';
-        ctx.lineWidth = 2;
-        ctx.fillRect(p[0] - r, p[1] - r, r * 2, r * 2);
-        ctx.strokeRect(p[0] - r, p[1] - r, r * 2, r * 2);
-        ctx.strokeStyle = isActive ? '#ff7955' : (isHover ? '#ffffff' : '#f4f1e9');
-        ctx.lineWidth = 1;
-        const arm = 15;
-        ctx.beginPath();
-        ctx.moveTo(p[0] - arm, p[1]); ctx.lineTo(p[0] - r - 3, p[1]);
-        ctx.moveTo(p[0] + r + 3, p[1]); ctx.lineTo(p[0] + arm, p[1]);
-        ctx.moveTo(p[0], p[1] - arm); ctx.lineTo(p[0], p[1] - r - 3);
-        ctx.moveTo(p[0], p[1] + r + 3); ctx.lineTo(p[0], p[1] + arm);
-        ctx.stroke();
-      }
-
-      function drawLine(feature, isActive, isHover) {
-        const pts = feature.points.map(p => worldToScreen(p[0], p[1]));
-        ctx.beginPath();
-        pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-        ctx.setLineDash([]); ctx.strokeStyle = '#151a17'; ctx.lineWidth = isActive ? 5 : 4; ctx.stroke();
-        ctx.setLineDash(isActive ? [] : [9, 4]);
-        ctx.strokeStyle = isActive ? '#ff7955' : (isHover ? '#ffffff' : '#f4f1e9');
-        ctx.lineWidth = isActive ? 2.4 : 1.7; ctx.stroke(); ctx.setLineDash([]);
-        for (const p of pts) {
-          ctx.fillStyle = isActive ? '#ff7955' : '#f4f1e9';
-          ctx.fillRect(p[0] - 2.5, p[1] - 2.5, 5, 5);
-        }
-      }
-
-      function drawFeatureLabel(feature, isActive, isHover) {
-        const c = centroid(feature);
-        const p = worldToScreen(c[0], c[1]);
-        if (p[0] < -44 || p[0] > state.viewW + 44 || p[1] < -26 || p[1] > state.viewH + 26) return;
-        const offsetY = feature.geometry === 'POLYGON' ? -2 : -20;
-        const label = String(feature.id).padStart(2, '0') + ' ' + feature.name;
-        ctx.font = '500 9.5px "IBM Plex Mono", monospace';
-        const tw = ctx.measureText(label).width;
-        const boxW = tw + 12;
-        const x = clamp(p[0] - boxW / 2, 6, state.viewW - boxW - 6);
-        const y = clamp(p[1] + offsetY - 10, 6, state.viewH - 24);
-        ctx.fillStyle = isActive ? '#be411e' : 'rgba(20,25,21,.92)';
-        ctx.fillRect(x, y, boxW, 19);
-        ctx.strokeStyle = isHover && !isActive ? '#ffffff' : 'rgba(244,241,233,.65)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x + .5, y + .5, boxW - 1, 18);
-        ctx.fillStyle = '#f4f1e9';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, x + 6, y + 10);
-      }
-
-      function renderMap() {
-        const w = state.viewW, h = state.viewH;
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = '#19201b';
-        ctx.fillRect(0, 0, w, h);
-
-        const ox = state.panX + (w - W * state.scale) / 2;
-        const oy = state.panY + (h - H * state.scale) / 2;
-        const zoomRatio = state.scale / state.fitScale;
-
-        // Subtle cartographic paper border around raster
-        ctx.fillStyle = '#343c35';
-        ctx.fillRect(ox - 5, oy - 5, W * state.scale + 10, H * state.scale + 10);
-        ctx.strokeStyle = 'rgba(244,241,233,.48)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(ox - .5, oy - .5, W * state.scale + 1, H * state.scale + 1);
-
-        const raster = getCompositeCanvas(state.season, state.band);
-        ctx.save();
-        ctx.beginPath(); ctx.rect(ox, oy, W * state.scale, H * state.scale); ctx.clip();
-        ctx.imageSmoothingEnabled = zoomRatio < 2.2;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(raster, ox, oy, W * state.scale, H * state.scale);
-
-        if (state.layers.contours) {
-          ctx.globalAlpha = .42;
-          ctx.drawImage(contourCanvas, ox, oy, W * state.scale, H * state.scale);
-          ctx.globalAlpha = 1;
-        }
-
-        // Pixel grid appears at operational zoom or when directly inspecting a pixel
-        if (state.layers.grid && (zoomRatio >= 1.75 || state.tool === 'sample')) {
-          const step = zoomRatio >= 3.4 ? 1 : (zoomRatio >= 2.0 ? 1 : 2);
-          const startX = clamp(Math.floor((-ox) / (state.scale * step)) * step, 0, W);
-          const endX = clamp(Math.ceil((w - ox) / (state.scale * step)) * step, 0, W);
-          const startY = clamp(Math.floor((-oy) / (state.scale * step)) * step, 0, H);
-          const endY = clamp(Math.ceil((h - oy) / (state.scale * step)) * step, 0, H);
-          ctx.strokeStyle = state.tool === 'sample' ? 'rgba(244,241,233,.34)' : 'rgba(244,241,233,.28)';
-          ctx.lineWidth = .6;
-          ctx.beginPath();
-          for (let gx = startX; gx <= endX; gx += step) {
-            const sx = Math.round(ox + gx * state.scale) + .5;
-            ctx.moveTo(sx, oy + startY * state.scale); ctx.lineTo(sx, oy + endY * state.scale);
-          }
-          for (let gy = startY; gy <= endY; gy += step) {
-            const sy = Math.round(oy + gy * state.scale) + .5;
-            ctx.moveTo(ox + startX * state.scale, sy); ctx.lineTo(ox + endX * state.scale, sy);
-          }
-          ctx.stroke();
-        }
-
-        // Coordinate graticule every 64 native pixels
-        ctx.strokeStyle = 'rgba(244,241,233,.16)';
-        ctx.lineWidth = .8;
-        ctx.setLineDash([3, 5]);
-        ctx.beginPath();
-        for (let gx = 0; gx <= W; gx += 64) {
-          const sx = ox + gx * state.scale;
-          if (sx >= 0 && sx <= w) { ctx.moveTo(sx, Math.max(0, oy)); ctx.lineTo(sx, Math.min(h, oy + H * state.scale)); }
-        }
-        for (let gy = 0; gy <= H; gy += 60) {
-          const sy = oy + gy * state.scale;
-          if (sy >= 0 && sy <= h) { ctx.moveTo(Math.max(0, ox), sy); ctx.lineTo(Math.min(w, ox + W * state.scale), sy); }
-        }
-        ctx.stroke(); ctx.setLineDash([]);
-
-        // Selected pixel highlight
-        if (state.selectedPixel && (state.panel === 'pixel' || state.tool === 'sample')) {
-          const px = ox + state.selectedPixel.x * state.scale;
-          const py = oy + state.selectedPixel.y * state.scale;
-          ctx.strokeStyle = '#ff7955';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(px - 1, py - 1, state.scale + 2, state.scale + 2);
-        }
-
-        // Vector project features
-        if (state.layers.features) {
-          for (const f of PROJECTS) {
-            const active = f.id === state.selectedFeatureId;
-            const hovered = f.id === state.hoverFeatureId;
-            if (f.geometry === 'POLYGON') drawPolygon(f, active, hovered);
-            else if (f.geometry === 'POINT') drawPoint(f, active, hovered);
-            else drawLine(f, active, hovered);
-          }
-          if (state.layers.labels) {
-            for (const f of PROJECTS) {
-              drawFeatureLabel(f, f.id === state.selectedFeatureId, f.id === state.hoverFeatureId);
-            }
-          }
-        }
-
-        // Distance measurement line
-        if (state.measurePoints.length) {
-          const pts = state.measurePoints.map(p => worldToScreen(p[0], p[1]));
-          if (pts.length === 2) {
-            ctx.setLineDash([]); ctx.strokeStyle = '#151a17'; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.stroke();
-            ctx.strokeStyle = '#ff7955'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.stroke();
-          }
-          for (const p of pts) {
-            ctx.fillStyle = '#ff7955'; ctx.strokeStyle = '#151a17'; ctx.lineWidth = 1.5;
-            ctx.fillRect(p[0] - 4, p[1] - 4, 8, 8); ctx.strokeRect(p[0] - 4, p[1] - 4, 8, 8);
-          }
-          if (pts.length === 2) {
-            const distM = Math.hypot((state.measurePoints[1][0] - state.measurePoints[0][0]) * WORLD_W_M, (state.measurePoints[1][1] - state.measurePoints[0][1]) * WORLD_H_M);
-            const label = distM >= 1000 ? (distM / 1000).toFixed(2) + ' km' : Math.round(distM) + ' m';
-            const mx = (pts[0][0] + pts[1][0]) / 2;
-            const my = (pts[0][1] + pts[1][1]) / 2 - 14;
-            ctx.font = '600 10px "IBM Plex Mono", monospace';
-            const tw = ctx.measureText(label).width + 12;
-            ctx.fillStyle = '#151a17'; ctx.fillRect(mx - tw / 2, my - 9, tw, 18);
-            ctx.strokeStyle = '#ff7955'; ctx.strokeRect(mx - tw / 2 + .5, my - 8.5, tw - 1, 17);
-            ctx.fillStyle = '#f4f1e9'; ctx.textBaseline = 'middle'; ctx.fillText(label, mx - tw / 2 + 6, my + .5);
-          }
-        }
-
-        // Live hover pixel reticle
-        if (state.hoverPixel) {
-          const hp = state.hoverPixel;
-          const cx = ox + (hp.x + .5) * state.scale;
-          const cy = oy + (hp.y + .5) * state.scale;
-          ctx.strokeStyle = state.tool === 'sample' ? '#ff7955' : 'rgba(244,241,233,.85)';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(cx, oy + Math.max(0, hp.y - 4) * state.scale);
-          ctx.lineTo(cx, oy + Math.min(H, hp.y + 5) * state.scale);
-          ctx.moveTo(ox + Math.max(0, hp.x - 4) * state.scale, cy);
-          ctx.lineTo(ox + Math.min(W, hp.x + 5) * state.scale, cy);
-          ctx.stroke();
-        }
-
-        // Edge tick scales (map frame)
-        ctx.fillStyle = '#151a17';
-        ctx.font = '500 8px "IBM Plex Mono", monospace';
-        ctx.textBaseline = 'top';
-        for (let gx = 64; gx < W; gx += 64) {
-          const sx = ox + gx * state.scale;
-          if (sx > 48 && sx < w - 48) {
-            ctx.fillRect(sx - 18, Math.max(0, oy - 2), 36, 12);
-            ctx.fillStyle = '#f4f1e9';
-            ctx.fillText(String(gx * PIXEL_M).padStart(4, '0') + 'm', sx - 15, Math.max(0, oy - 2) + 2);
-            ctx.fillStyle = '#151a17';
-          }
-        }
-
-        ctx.restore();
-        updateScaleBar();
-      }
-
-      function updateScaleBar() {
-        const metersPerCssPx = PIXEL_M / state.scale;
-        const candidates = [50, 100, 200, 500, 1000, 2000, 4000];
-        let chosen = 1000;
-        for (const d of candidates) {
-          if (d / metersPerCssPx >= 62 && d / metersPerCssPx <= 112) { chosen = d; break; }
-          if (d / metersPerCssPx >= 62) { chosen = d; break; }
-        }
-        const px = clamp(chosen / metersPerCssPx, 42, 112);
-        document.getElementById('scaleDistance').textContent = chosen >= 1000 ? (chosen / 1000) + ' km' : chosen + ' m';
-        document.getElementById('scaleRule').style.width = Math.round(px) + 'px';
-        document.getElementById('zoomReadout').textContent = (state.scale / state.fitScale).toFixed(1) + '×';
-      }
-
-      // UI construction
-      function buildFeatureList() {
-        const container = document.getElementById('featureList');
-        container.innerHTML = '';
-        PROJECTS.forEach(f => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'feature-row';
-          btn.dataset.featureId = String(f.id);
-          btn.setAttribute('aria-current', f.id === state.selectedFeatureId ? 'true' : 'false');
-          btn.innerHTML = `<span class="feature-num">${String(f.id).padStart(2, '0')}</span><span class="feature-title">${escapeHTML(f.name)}</span><span class="feature-geom">${f.geometry === 'LINESTRING' ? 'LINE' : escapeHTML(f.geometry)}</span>`;
-          btn.addEventListener('click', () => selectFeature(f.id, true));
-          container.appendChild(btn);
-        });
-        document.getElementById('featureCount').textContent = String(PROJECTS.length).padStart(2, '0');
-      }
-
-      function selectFeature(id, panToFeature = false) {
-        const f = PROJECTS.find(item => item.id === id);
-        if (!f) return;
-        state.selectedFeatureId = id;
-        state.panel = 'feature';
-        state.layers.features = true;
-        syncLayerControls();
-        document.querySelectorAll('.feature-row').forEach(row => row.setAttribute('aria-current', String(Number(row.dataset.featureId) === id)));
-        const c = centroid(f);
-        state.selectedPixel = { x: clamp(Math.round(c[0] * W), 0, W - 1), y: clamp(Math.round(c[1] * H), 0, H - 1), locked: true };
-        if (panToFeature) {
-          const targetScale = Math.max(state.scale, state.fitScale * (f.geometry === 'POINT' ? 2.1 : 1.62));
-          state.scale = Math.min(targetScale, state.fitScale * 8.5);
-          state.panX = state.viewW / 2 - (W / 2 + c[0] * W) * state.scale;
-          state.panY = state.viewH / 2 - (H / 2 + c[1] * H) * state.scale;
-          clampPan();
-        }
-        setTool('identify');
-        renderInspector();
-        renderFeatureMinimap();
-        scheduleRender();
-        liveAnnouncer.textContent = `${f.name} selected. ${f.geometry}.`;
-      }
-
-      function renderFeatureMinimap() {
-        const c = document.getElementById('featureMap');
-        if (!c) return;
-        const ctxm = c.getContext('2d');
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const boxW = Math.max(1, Math.round(c.clientWidth || 250));
-        const boxH = Math.max(1, Math.round(c.clientHeight || 126));
-        c.width = boxW * dpr; c.height = boxH * dpr;
-        ctxm.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctxm.fillStyle = '#1b221d'; ctxm.fillRect(0, 0, boxW, boxH);
-        const f = PROJECTS.find(p => p.id === state.selectedFeatureId);
-        const ctr = centroid(f);
-        const halfWorldX = f.geometry === 'POINT' ? .12 : .17;
-        const halfWorldY = f.geometry === 'POINT' ? .13 : .16;
-        const minU = clamp(ctr[0] - halfWorldX, 0, 1);
-        const maxU = clamp(ctr[0] + halfWorldX, 0, 1);
-        const minV = clamp(ctr[1] - halfWorldY, 0, 1);
-        const maxV = clamp(ctr[1] + halfWorldY, 0, 1);
-        const raster = getCompositeCanvas(state.season, state.band);
-        const sx = minU * W, sy = minV * H, sw = Math.max(1, (maxU - minU) * W), sh = Math.max(1, (maxV - minV) * H);
-        const scaleFit = Math.min(boxW / sw, boxH / sh);
-        const dw = sw * scaleFit, dh = sh * scaleFit;
-        const ox = (boxW - dw) / 2, oy = (boxH - dh) / 2;
-        ctxm.imageSmoothingEnabled = false;
-        ctxm.drawImage(raster, sx, sy, sw, sh, ox, oy, dw, dh);
-        const mapPt = p => [ox + (p[0] - minU) * W * scaleFit, oy + (p[1] - minV) * H * scaleFit];
-        if (f.geometry === 'POLYGON') {
-          ctxm.beginPath();
-          f.points.forEach((p, i) => { const pt = mapPt(p); i ? ctxm.lineTo(pt[0], pt[1]) : ctxm.moveTo(pt[0], pt[1]); });
-          ctxm.closePath();
-          ctxm.fillStyle = 'rgba(255,121,85,.28)'; ctxm.fill();
-          ctxm.strokeStyle = '#ff7955'; ctxm.lineWidth = 2; ctxm.stroke();
-          for (const p of f.points) { const pt = mapPt(p); ctxm.fillStyle = '#f4f1e9'; ctxm.fillRect(pt[0] - 2, pt[1] - 2, 4, 4); }
-        } else if (f.geometry === 'LINESTRING') {
-          ctxm.beginPath();
-          f.points.forEach((p, i) => { const pt = mapPt(p); i ? ctxm.lineTo(pt[0], pt[1]) : ctxm.moveTo(pt[0], pt[1]); });
-          ctxm.strokeStyle = '#151a17'; ctxm.lineWidth = 4; ctxm.stroke();
-          ctxm.strokeStyle = '#ff7955'; ctxm.lineWidth = 2; ctxm.stroke();
-        } else {
-          const pt = mapPt(f.points[0]);
-          ctxm.strokeStyle = '#ff7955'; ctxm.lineWidth = 2;
-          ctxm.beginPath(); ctxm.moveTo(pt[0] - 10, pt[1]); ctxm.lineTo(pt[0] + 10, pt[1]);
-          ctxm.moveTo(pt[0], pt[1] - 10); ctxm.lineTo(pt[0], pt[1] + 10); ctxm.stroke();
-          ctxm.fillStyle = '#f4f1e9'; ctxm.fillRect(pt[0] - 4, pt[1] - 4, 8, 8);
-        }
-      }
-
-      function renderPixelNeighborhood() {
-        const c = document.getElementById('pixelGrid');
-        if (!c) return;
-        const g = c.getContext('2d');
-        const cell = 17.6;
-        const cx = state.selectedPixel.x, cy = state.selectedPixel.y;
-        for (let dy = -2; dy <= 2; dy++) {
-          for (let dx = -2; dx <= 2; dx++) {
-            const x = clamp(cx + dx, 0, W - 1);
-            const y = clamp(cy + dy, 0, H - 1);
-            const rgb = pixelRGB(state.season, state.band, y * W + x);
-            g.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
-            g.fillRect((dx + 2) * cell, (dy + 2) * cell, Math.ceil(cell), Math.ceil(cell));
-            if (dx === 0 && dy === 0) {
-              g.strokeStyle = '#ff7955'; g.lineWidth = 2.5;
-              g.strokeRect((dx + 2) * cell + 1.25, (dy + 2) * cell + 1.25, cell - 2.5, cell - 2.5);
-            } else {
-              g.strokeStyle = 'rgba(20,25,21,.35)'; g.lineWidth = .7;
-              g.strokeRect((dx + 2) * cell, (dy + 2) * cell, cell, cell);
-            }
-          }
-        }
-      }
-
-      function renderInspector() {
-        const content = document.getElementById('inspectorContent');
-        const isFeature = state.panel === 'feature';
-        document.getElementById('inspectorHeading').textContent = isFeature ? 'Feature record' : 'Pixel record';
-        document.getElementById('inspectorModeCode').textContent = isFeature ? `VEC / ${String(state.selectedFeatureId).padStart(2, '0')}` : `RASTER / ${state.selectedPixel.x},${state.selectedPixel.y}`;
-        document.querySelectorAll('.inspector-tab').forEach(tab => {
-          const active = tab.dataset.panel === state.panel;
-          tab.setAttribute('aria-selected', String(active));
-          tab.tabIndex = active ? 0 : -1;
-        });
-        content.setAttribute('aria-labelledby', isFeature ? 'tabFeature' : 'tabPixel');
-
-        if (isFeature) {
-          const f = PROJECTS.find(item => item.id === state.selectedFeatureId);
-          const c = centroid(f);
-          const sampleX = clamp(Math.round(c[0] * W), 0, W - 1);
-          const sampleY = clamp(Math.round(c[1] * H), 0, H - 1);
-          const idx = sampleY * W + sampleX;
-          const geometryNote = f.geometry === 'POLYGON'
-            ? 'A polygon encloses an area with exact vertices. Its boundary stays sharp as you zoom; the pixels underneath do not gain detail.'
-            : f.geometry === 'LINESTRING'
-              ? 'A polyline stores a sequence of coordinates. Its path remains precise even when the raster is displayed at coarse scale.'
-              : 'A point stores one coordinate. It can mark a location without claiming the area of the pixels surrounding it.';
-          const safeName = escapeHTML(f.name);
-          const safeDescription = escapeHTML(f.description);
-          const safeLink = escapeHTML(f.link);
-          const safeGeometry = escapeHTML(f.geometry);
-          content.innerHTML = `
-            <h3 class="feature-inspector-title">${safeName}</h3>
-            <p class="feature-inspector-desc">${safeDescription}</p>
-            <a class="feature-link" href="#project-link" data-placeholder="${escapeHTML(f.link)}"><span>${safeLink}</span><span aria-hidden="true">↗</span></a>
-            <div class="feature-minimap-wrap">
-              <div class="feature-minimap-head"><span>LOCAL CONTEXT / ${BANDS[state.band].code}</span><span>${safeGeometry}</span></div>
-              <canvas id="featureMap" aria-label="Magnified surface context around ${safeName}"></canvas>
-            </div>
-            <div class="feature-meta-grid">
-              <div class="meta-cell"><span class="meta-label">GEOMETRY</span><span class="meta-value">${safeGeometry}</span></div>
-              <div class="meta-cell"><span class="meta-label">VERTICES / NODES</span><span class="meta-value">${String(f.points.length).padStart(2, '0')}</span></div>
-              <div class="meta-cell"><span class="meta-label">CENTROID PIXEL</span><span class="meta-value">${sampleX}, ${sampleY}</span></div>
-              <div class="meta-cell"><span class="meta-label">SURFACE CLASS</span><span class="meta-value">${LANDCOVER_LABELS[landcover[idx]]}</span></div>
-            </div>
-            <div class="feature-nav">
-              <button class="nav-btn" type="button" id="prevFeatureBtn">← PREVIOUS</button>
-              <button class="nav-btn" type="button" id="nextFeatureBtn">NEXT →</button>
-            </div>
-            <details class="coords-disclosure">
-              <summary>VECTOR COORDINATES</summary>
-              <div class="coord-list">${f.points.map((pt, index) => `<div class="coord-item"><span>V${index + 1}</span>${Math.round(pt[0] * WORLD_W_M)}m E, ${Math.round(pt[1] * WORLD_H_M)}m N</div>`).join('')}</div>
-            </details>
-            <p class="teaching-note">${geometryNote}</p>
-          `;
-          renderFeatureMinimap();
-          document.getElementById('prevFeatureBtn').addEventListener('click', () => selectFeature(((state.selectedFeatureId - 2 + PROJECTS.length) % PROJECTS.length) + 1, true));
-          document.getElementById('nextFeatureBtn').addEventListener('click', () => selectFeature((state.selectedFeatureId % PROJECTS.length) + 1, true));
-        } else {
-          const px = state.selectedPixel.x, py = state.selectedPixel.y;
-          const idx = py * W + px;
-          const values = [bandData[state.season][0][idx], bandData[state.season][1][idx], bandData[state.season][2][idx], bandData[state.season][3][idx], bandData[state.season][4][idx]];
-          const bandDefs = [
-            { code: 'B2 BLUE', active: state.band === 'natural' },
-            { code: 'B3 GREEN', active: state.band === 'natural' || state.band === 'vegetation' },
-            { code: 'B4 RED', active: state.band === 'natural' || state.band === 'vegetation' || state.band === 'swir' || state.band === 'ndvi' },
-            { code: 'B8 NIR', active: state.band === 'vegetation' || state.band === 'swir' || state.band === 'ndvi' },
-            { code: 'B11 SWIR', active: state.band === 'swir' }
-          ];
-          const ndvi = ndviAt(state.season, idx);
-          const e = px * PIXEL_M, n = py * PIXEL_M;
-          const classId = landcover[idx];
-          const zoomRatio = state.scale / state.fitScale;
-          const pixelLesson = zoomRatio < 1.75
-            ? 'At overview scale, several ground features can be averaged into one pixel. Zoom in to see the raster grid.'
-            : 'At this scale each square is one raster pixel. It stores one digital number per spectral band across its whole 24 × 24 m footprint.';
-          content.innerHTML = `
-            <div class="pixel-summary">
-              <canvas id="pixelGrid" width="88" height="88" tabindex="0" role="button" aria-label="Five by five pixel neighborhood centered on pixel ${px}, ${py}. Click a square or use arrow keys to sample an adjacent pixel."></canvas>
-              <div class="pixel-summary-text">
-                <h3 class="pixel-coord">${px}, ${py}</h3>
-                <span class="pixel-class">${LANDCOVER_LABELS[classId]}</span>
-                <p class="pixel-note">Click a square in the 5×5 neighborhood to move the sample.</p>
-              </div>
-            </div>
-            <div class="feature-meta-grid" style="margin-top:12px;">
-              <div class="meta-cell"><span class="meta-label">EASTING / NORTHING</span><span class="meta-value">${e}m, ${n}m</span></div>
-              <div class="meta-cell"><span class="meta-label">PIXEL FOOTPRINT</span><span class="meta-value">24 × 24 m</span></div>
-            </div>
-            <div class="band-bars">
-              <div class="band-bars-head"><span class="eyebrow">SPECTRAL RESPONSE</span><span class="eyebrow">DN 0–255</span></div>
-              ${bandDefs.map((b, i) => `<div class="band-row ${b.active ? 'is-active' : ''}"><span class="band-name">${b.code}</span><span class="band-track"><span class="band-fill" style="width:${Math.round(values[i] / 255 * 100)}%;display:block;"></span></span><span class="band-val">${values[i]}</span></div>`).join('')}
-            </div>
-            <div class="index-strip">
-              <div class="index-cell"><span class="meta-label">NDVI (B8−B4)/(B8+B4)</span><strong>${ndvi >= 0 ? '+' : ''}${ndvi.toFixed(3)}</strong></div>
-              <div class="index-cell"><span class="meta-label">ELEVATION INDEX</span><strong>${Math.round(elevation[idx] * 100)} / 100</strong></div>
-            </div>
-            <p class="teaching-note">${pixelLesson}</p>
-          `;
-          renderPixelNeighborhood();
-          const neighborhood = document.getElementById('pixelGrid');
-          neighborhood.addEventListener('click', event => {
-            const rect = event.currentTarget.getBoundingClientRect();
-            const col = clamp(Math.floor((event.clientX - rect.left) / (rect.width / 5)), 0, 4);
-            const row = clamp(Math.floor((event.clientY - rect.top) / (rect.height / 5)), 0, 4);
-            setSelectedPixel(px + col - 2, py + row - 2, true);
-            const refreshed = document.getElementById('pixelGrid');
-            if (refreshed) refreshed.focus();
-          });
-          neighborhood.addEventListener('keydown', event => {
-            const offsets = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-            const delta = offsets[event.key];
-            if (!delta) return;
-            event.preventDefault(); event.stopPropagation();
-            const nx = px + delta[0], ny = py + delta[1];
-            setSelectedPixel(nx, ny, true);
-            const refreshed = document.getElementById('pixelGrid');
-            if (refreshed) refreshed.focus();
-          });
-          neighborhood.addEventListener('keypress', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              setSelectedPixel(px, py, true);
-              const refreshed = document.getElementById('pixelGrid');
-              if (refreshed) refreshed.focus();
-            }
-          });
-        }
-      }
-
-      function setSelectedPixel(x, y, showPanel = true) {
-        state.selectedPixel = { x: clamp(x, 0, W - 1), y: clamp(y, 0, H - 1), locked: true };
-        if (showPanel) state.panel = 'pixel';
-        renderInspector();
-        scheduleRender();
-        liveAnnouncer.textContent = `Pixel ${state.selectedPixel.x}, ${state.selectedPixel.y} sampled.`;
-      }
-
-      function renderBandKey() {
-        const info = BANDS[state.band];
-        document.getElementById('bandKeyTitle').textContent = info.title;
-        document.getElementById('bandFormula').textContent = info.formula;
-        document.getElementById('bandTeaching').textContent = info.teaching;
-        const markup = info.legend.map(item => `<div class="legend-row"><span class="legend-swatch" style="background:${item.color}"></span><span>${item.label}</span><span class="legend-code">${item.code}</span></div>`).join('');
-        document.getElementById('desktopLegend').innerHTML = markup;
-        document.getElementById('mobileLegendContent').innerHTML = `<div class="band-formula" style="margin:0 0 5px;">${info.formula}</div><div class="legend-list">${markup}</div><p class="band-teaching" style="margin-top:7px;">${info.teaching}</p>`;
-        document.querySelectorAll('.band-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.band === state.band)));
-      }
-
-      function setBand(mode) {
-        if (!BANDS[mode]) return;
-        state.band = mode;
-        renderBandKey();
-        renderInspector();
-        scheduleRender();
-        liveAnnouncer.textContent = `${BANDS[mode].title} band view active.`;
-      }
-
-      function setSeason(index) {
-        state.season = clamp(Number(index), 0, 3);
-        const slider = document.getElementById('seasonSlider');
-        slider.value = String(state.season);
-        document.getElementById('seasonReadout').textContent = SEASONS[state.season].name;
-        document.querySelectorAll('.season-stop').forEach(btn => {
-          btn.setAttribute('aria-current', String(Number(btn.dataset.season) === state.season));
-        });
-        renderInspector();
-        scheduleRender();
-        liveAnnouncer.textContent = `${SEASONS[state.season].name} composite active.`;
-      }
-
-      function setTool(tool) {
-        state.tool = tool;
-        canvas.dataset.tool = tool;
-        document.querySelectorAll('[data-tool]').forEach(btn => {
-          if (btn.tagName === 'BUTTON') btn.setAttribute('aria-pressed', String(btn.dataset.tool === tool));
-        });
-        const pill = document.getElementById('mapStatusPill');
-        if (tool === 'measure') {
-          state.measurePoints = [];
-          pill.textContent = 'MEASURE: CLICK TWO POINTS ON THE SURFACE';
-          pill.classList.add('visible');
-        } else if (tool === 'sample') {
-          pill.textContent = 'PIXEL SAMPLER: HOVER TO READ · CLICK TO LOCK';
-          pill.classList.add('visible');
-        } else {
-          pill.classList.remove('visible');
-        }
-        scheduleRender();
-      }
-
-      function syncLayerControls() {
-        document.querySelectorAll('.layer-toggle').forEach(btn => btn.setAttribute('aria-pressed', String(state.layers[btn.dataset.layer])));
-      }
-
-      function showToast(message) {
-        const el = document.getElementById('toast');
-        el.textContent = message;
-        el.classList.add('show');
-        clearTimeout(showToast.timeout);
-        showToast.timeout = setTimeout(() => el.classList.remove('show'), 2600);
-      }
-
-      // Pointer / wheel / pinch interaction
-      const activePointers = new Map();
-      let dragState = null;
-      let pinchDist = 0;
-
-      function getCanvasCoords(event) {
-        const rect = canvas.getBoundingClientRect();
-        return [event.clientX - rect.left, event.clientY - rect.top];
-      }
-
-      function updateHover(sx, sy) {
-        const u = (sx - (state.viewW - W * state.scale) / 2 - state.panX) / (W * state.scale);
-        const v = (sy - (state.viewH - H * state.scale) / 2 - state.panY) / (H * state.scale);
-        if (u < 0 || u >= 1 || v < 0 || v >= 1) {
-          state.hoverPixel = null;
-          const hit = state.layers.features ? hitFeature(u, v) : null;
-          state.hoverFeatureId = hit ? hit.id : null;
-          tooltip.classList.remove('visible');
-          statusCenter.textContent = 'OUTSIDE SURFACE EXTENT';
-          scheduleRender();
-          return;
-        }
-        const px = clamp(Math.floor(u * W), 0, W - 1);
-        const py = clamp(Math.floor(v * H), 0, H - 1);
-        const changedPixel = !state.hoverPixel || state.hoverPixel.x !== px || state.hoverPixel.y !== py;
-        state.hoverPixel = { x: px, y: py };
-        const hit = state.layers.features && state.tool === 'identify' ? hitFeature(u, v) : null;
-        const changedFeature = (hit ? hit.id : null) !== state.hoverFeatureId;
-        state.hoverFeatureId = hit ? hit.id : null;
-        const easting = px * PIXEL_M, northing = py * PIXEL_M;
-        statusCenter.textContent = `E ${String(easting).padStart(4, '0')}m  N ${String(northing).padStart(4, '0')}m  ·  PX ${px}, ${py}`;
-        if (hit) {
-          tooltip.innerHTML = `<em>${hit.geometry === 'LINESTRING' ? 'LINE' : hit.geometry}</em>${hit.name}`;
-          tooltip.classList.add('visible');
-          tooltip.style.left = clamp(sx + 14, 8, Math.max(8, state.viewW - tooltip.offsetWidth - 8)) + 'px';
-          tooltip.style.top = Math.max(8, sy - 30) + 'px';
-        } else if (state.tool === 'sample') {
-          const idx = py * W + px;
-          tooltip.innerHTML = `<em>NDVI ${ndviAt(state.season, idx).toFixed(2)}</em>${LANDCOVER_LABELS[landcover[idx]]}`;
-          tooltip.classList.add('visible');
-          tooltip.style.left = clamp(sx + 14, 8, Math.max(8, state.viewW - tooltip.offsetWidth - 8)) + 'px';
-          tooltip.style.top = Math.max(8, sy - 30) + 'px';
-          if (changedPixel) setSelectedPixel(px, py, true);
-        } else {
-          tooltip.classList.remove('visible');
-        }
-        if (changedPixel || changedFeature) scheduleRender();
-      }
-
-      canvas.addEventListener('pointerdown', event => {
-        canvas.setPointerCapture(event.pointerId);
-        const [sx, sy] = getCanvasCoords(event);
-        activePointers.set(event.pointerId, { x: sx, y: sy });
-        if (activePointers.size === 2) {
-          const pts = [...activePointers.values()];
-          pinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-          dragState = null;
-          return;
-        }
-        dragState = { id: event.pointerId, startX: sx, startY: sy, lastX: sx, lastY: sy, moved: false };
-      });
-
-      canvas.addEventListener('pointermove', event => {
-        const [sx, sy] = getCanvasCoords(event);
-        if (activePointers.has(event.pointerId)) activePointers.set(event.pointerId, { x: sx, y: sy });
-        if (activePointers.size === 2) {
-          const pts = [...activePointers.values()];
-          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-          if (pinchDist > 0) zoomAt(dist / pinchDist, (pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
-          pinchDist = dist;
-          return;
-        }
-        if (dragState && dragState.id === event.pointerId) {
-          const dx = sx - dragState.lastX, dy = sy - dragState.lastY;
-          if (Math.hypot(sx - dragState.startX, sy - dragState.startY) > 5) {
-            dragState.moved = true;
-            canvas.classList.add('is-panning');
-          }
-          if (dragState.moved) {
-            state.panX += dx; state.panY += dy;
-            clampPan();
-            tooltip.classList.remove('visible');
-            scheduleRender();
-          }
-          dragState.lastX = sx; dragState.lastY = sy;
-          return;
-        }
-        updateHover(sx, sy);
-      });
-
-      function finishPointer(event, cancelled = false) {
-        const [sx, sy] = getCanvasCoords(event);
-        const wasDrag = dragState && dragState.id === event.pointerId && dragState.moved;
-        activePointers.delete(event.pointerId);
-        if (activePointers.size < 2) pinchDist = 0;
-        if (dragState && dragState.id === event.pointerId) dragState = null;
-        canvas.classList.remove('is-panning');
-        if (!wasDrag && !cancelled && activePointers.size === 0) handleMapClick(sx, sy);
-      }
-      canvas.addEventListener('pointerup', e => finishPointer(e, false));
-      canvas.addEventListener('pointercancel', e => finishPointer(e, true));
-      canvas.addEventListener('pointerleave', () => {
-        if (!dragState) {
-          state.hoverPixel = null; state.hoverFeatureId = null;
-          tooltip.classList.remove('visible'); scheduleRender();
-        }
-      });
-
-      canvas.addEventListener('wheel', event => {
-        event.preventDefault();
-        const [sx, sy] = getCanvasCoords(event);
-        const factor = Math.exp(-event.deltaY * .0014);
-        zoomAt(factor, sx, sy);
-        updateHover(sx, sy);
-      }, { passive: false });
-
-      function handleMapClick(sx, sy) {
-        const u = (sx - (state.viewW - W * state.scale) / 2 - state.panX) / (W * state.scale);
-        const v = (sy - (state.viewH - H * state.scale) / 2 - state.panY) / (H * state.scale);
-        if (u < 0 || u >= 1 || v < 0 || v >= 1) return;
-        if (state.tool === 'measure') {
-          if (state.measurePoints.length >= 2) state.measurePoints = [];
-          state.measurePoints.push([u, v]);
-          if (state.measurePoints.length === 2) {
-            const distM = Math.hypot((u - state.measurePoints[0][0]) * WORLD_W_M, (v - state.measurePoints[0][1]) * WORLD_H_M);
-            const label = distM >= 1000 ? (distM / 1000).toFixed(2) + ' km' : Math.round(distM) + ' m';
-            document.getElementById('mapStatusPill').textContent = `MEASURED DISTANCE: ${label} · CLICK TO START NEW`;
-            liveAnnouncer.textContent = `Measured distance ${label}.`;
-          } else {
-            document.getElementById('mapStatusPill').textContent = 'MEASURE: CLICK SECOND POINT';
-          }
-          scheduleRender();
-          return;
-        }
-        if (state.tool === 'sample') {
-          setSelectedPixel(Math.floor(u * W), Math.floor(v * H), true);
-          return;
-        }
-        const hit = state.layers.features ? hitFeature(u, v) : null;
-        if (hit) selectFeature(hit.id, false);
-        else setSelectedPixel(Math.floor(u * W), Math.floor(v * H), true);
-      }
-
-      // Wiring controls
-      document.querySelectorAll('.band-btn').forEach(btn => btn.addEventListener('click', () => setBand(btn.dataset.band)));
-      document.querySelectorAll('.season-stop').forEach(btn => btn.addEventListener('click', () => setSeason(btn.dataset.season)));
-      document.getElementById('seasonSlider').addEventListener('input', event => setSeason(event.target.value));
-      document.querySelectorAll('.layer-toggle').forEach(btn => btn.addEventListener('click', () => {
-        const key = btn.dataset.layer;
-        state.layers[key] = !state.layers[key];
-        syncLayerControls();
-        scheduleRender();
-        liveAnnouncer.textContent = `${btn.querySelector('.layer-name').textContent} layer ${state.layers[key] ? 'on' : 'off'}.`;
-      }));
-      document.querySelectorAll('.map-tool-btn[data-tool]').forEach(btn => btn.addEventListener('click', () => {
-        setTool(btn.dataset.tool);
-        if (btn.dataset.tool === 'sample') state.panel = 'pixel';
-        renderInspector(); scheduleRender();
-      }));
-      document.getElementById('zoomInBtn').addEventListener('click', () => zoomAt(1.35));
-      document.getElementById('zoomOutBtn').addEventListener('click', () => zoomAt(1 / 1.35));
-      document.getElementById('resetViewBtn').addEventListener('click', () => {
-        state.scale = state.fitScale; state.panX = 0; state.panY = 0;
-        state.measurePoints = []; setTool('identify'); scheduleRender();
-      });
-      document.querySelectorAll('.inspector-tab').forEach(tab => tab.addEventListener('click', () => {
-        state.panel = tab.dataset.panel;
-        renderInspector(); scheduleRender();
-      }));
-      document.querySelectorAll('[data-placeholder]').forEach(el => el.addEventListener('click', event => {
-        event.preventDefault();
-        showToast(`Template placeholder: replace ${el.dataset.placeholder} in index.html.`);
-      }));
-
-      const legendPopover = document.getElementById('mapKeyPopover');
-      const legendToggle = document.getElementById('legendToggle');
-      function toggleLegend(force) {
-        const open = typeof force === 'boolean' ? force : !legendPopover.classList.contains('open');
-        legendPopover.classList.toggle('open', open);
-        legendToggle.setAttribute('aria-expanded', String(open));
-      }
-      legendToggle.addEventListener('click', () => toggleLegend());
-      document.getElementById('legendCloseBtn').addEventListener('click', () => toggleLegend(false));
-
-      const helpDialog = document.getElementById('helpDialog');
-      document.getElementById('helpBtn').addEventListener('click', () => helpDialog.showModal());
-      document.getElementById('helpCloseBtn').addEventListener('click', () => helpDialog.close());
-      helpDialog.addEventListener('click', event => { if (event.target === helpDialog) helpDialog.close(); });
-      document.getElementById('jumpProfileBtn').addEventListener('click', () => {
-        document.getElementById('profileBlock').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      });
-
-      window.addEventListener('keydown', event => {
-        const tag = document.activeElement ? document.activeElement.tagName : '';
-        const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-        if (event.key === 'Escape') {
-          if (legendPopover.classList.contains('open')) toggleLegend(false);
-          if (state.measurePoints.length) {
-            state.measurePoints = [];
-            if (state.tool === 'measure') document.getElementById('mapStatusPill').textContent = 'MEASURE: CLICK TWO POINTS ON THE SURFACE';
-            scheduleRender();
-          }
-          return;
-        }
-        if (inField || helpDialog.open) return;
-        const key = event.key.toLowerCase();
-        if (key === 'v') { state.panel = 'feature'; setTool('identify'); renderInspector(); scheduleRender(); }
-        else if (key === 'i') { state.panel = 'pixel'; setTool('sample'); renderInspector(); scheduleRender(); }
-        else if (key === 'm') { setTool('measure'); }
-        else if (key === '+' || key === '=') { event.preventDefault(); zoomAt(1.32); }
-        else if (key === '-' || key === '_') { event.preventDefault(); zoomAt(1 / 1.32); }
-        else if (key === '0') { state.scale = state.fitScale; state.panX = 0; state.panY = 0; scheduleRender(); }
-        else if (key === 'arrowleft') { event.preventDefault(); state.panX += 56; clampPan(); scheduleRender(); }
-        else if (key === 'arrowright') { event.preventDefault(); state.panX -= 56; clampPan(); scheduleRender(); }
-        else if (key === 'arrowup') { event.preventDefault(); state.panY += 56; clampPan(); scheduleRender(); }
-        else if (key === 'arrowdown') { event.preventDefault(); state.panY -= 56; clampPan(); scheduleRender(); }
-        else if (key === '1') setBand('natural');
-        else if (key === '2') setBand('vegetation');
-        else if (key === '3') setBand('swir');
-        else if (key === '4') setBand('ndvi');
-        else if (key === '[') setSeason((state.season + 3) % 4);
-        else if (key === ']') setSeason((state.season + 1) % 4);
-      });
-
-      if ('ResizeObserver' in window) {
-        const observer = new ResizeObserver(() => { resizeMap(true); renderFeatureMinimap(); });
-        observer.observe(mapStage);
-      } else {
-        window.addEventListener('resize', () => { resizeMap(true); renderFeatureMinimap(); });
-      }
-
-      // Initial state
-      buildFeatureList();
-      renderBandKey();
-      renderInspector();
-      resizeMap(false);
-      selectFeature(4, false);
-    })();
-  </script>
-  <script>
-    (() => { const fa=document.getElementById('resumeFa'), en=document.getElementById('resumeEn'),
-      bFa=document.getElementById('langFa'), bEn=document.getElementById('langEn');
-      const set=l=>{fa.hidden=l!=='fa';en.hidden=l!=='en';
-        bFa.setAttribute('aria-pressed',l==='fa');bEn.setAttribute('aria-pressed',l==='en')};
-      bFa.onclick=()=>set('fa'); bEn.onclick=()=>set('en'); })();
-  </script>
+  </section>
+
+  <section class="section" id="research">
+    <div class="shell reveal">
+      <div class="section-head">
+        <div><div class="section-index">02 / Selected work</div><h2>Research in progress.</h2></div>
+        <p class="section-lead">A small selection of research directions and computational work. Select a card to inspect its focus.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card glass" tabindex="0" role="button" data-project="cwc" aria-label="Open Canopy Water Content Retrieval details">
+          <div class="project-top"><span class="project-number">PROJECT / 001</span><span class="project-type">MSc research · ongoing</span></div>
+          <div class="project-symbol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c-2.8 4.1-6.2 7.5-6.2 11.2a6.2 6.2 0 0 0 12.4 0C18.2 10.5 14.8 7.1 12 3Z"/><path d="M9 15.2c.3 1.4 1.3 2.3 2.8 2.6"/></svg></div>
+          <h3>Canopy Water Content Retrieval</h3>
+          <p>Investigating canopy water content retrieval from Sentinel-2 observations through spectral analysis, radiative transfer simulations and uncertainty-aware interpretation.</p>
+          <div class="project-bottom"><div class="project-tags"><span>Sentinel-2</span><span>PROSAIL-D</span><span>CWC</span></div><span class="open-project">VIEW DETAILS ↗</span></div>
+        </article>
+        <article class="project-card glass" tabindex="0" role="button" data-project="biospectra" aria-label="Open BioSpectra details">
+          <div class="project-top"><span class="project-number">PROJECT / 002</span><span class="project-type">Research framework</span></div>
+          <div class="project-symbol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17.5 7 13l3 2 5-8 2.5 3L21 5"/><path d="M3 21h18M3 3v18"/><circle cx="15" cy="7" r="1.4"/></svg></div>
+          <h3>BioSpectra</h3>
+          <p>A computational research codebase exploring spectral vegetation indices, PROSAIL-D simulations and the identifiability of vegetation parameters from satellite observations.</p>
+          <div class="project-bottom"><div class="project-tags"><span>Python</span><span>Spectral modelling</span><span>Identifiability</span></div><span class="open-project">VIEW DETAILS ↗</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="maps">
+    <div class="shell reveal">
+      <div class="section-head">
+        <div><div class="section-index">03 / Geo-spatial lab</div><h2>Ground the research in place.</h2></div>
+        <p class="section-lead">Explore a real interactive basemap with 3D terrain. The regional marker is intentionally approximate and represents research context, not a surveyed field boundary.</p>
+      </div>
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <div class="map-title-wrap"><div class="focus-icon" style="width:38px;height:38px;flex-basis:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21"/></svg></div><div><div class="map-title">Khuzestan · Regional research context</div><div class="map-subtitle">3D TERRAIN / INTERACTIVE CARTOGRAPHY</div></div></div>
+          <div class="map-actions"><button class="active" id="darkMapBtn">Terrain view</button><button id="satelliteBtn">Satellite imagery</button><button id="resetMapBtn">Reset camera ↺</button></div>
+        </div>
+        <div class="map-view">
+          <div id="terrainMap"></div>
+          <div class="map-error" id="mapError"><div><strong>Map tiles unavailable</strong><span>The interactive map needs an internet connection to load external basemap and elevation tiles. The rest of this portfolio works offline.</span></div></div>
+          <div class="map-overlay"><div class="map-overlay-label">Selected area</div><div class="map-overlay-value">South-west Iran / approximate</div></div>
+          <div class="map-legend"><span><i class="legend-dot"></i>Research context</span><span>3D elevation</span></div>
+        </div>
+        <div class="map-foot"><span>SCENE: KHUZESTAN REGION · NOT A FIELD SURVEY</span><span>Basemap: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · Terrain: <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Mapterhorn</a> · Imagery: Esri</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="shell reveal">
+      <div class="section-head">
+        <div><div class="section-index">04 / Education</div><h2>Academic foundation.</h2></div>
+        <p class="section-lead">Academic affiliations currently confirmed for this profile. Degree specializations can be added once verified.</p>
+      </div>
+      <div class="edu-grid">
+        <article class="edu-card glass"><div class="edu-year">Expected 2027</div><h3>M.Sc. · Remote Sensing</h3><p>University of Tehran</p><div class="edu-note">Research direction: Earth observation and precision agriculture.</div></article>
+        <article class="edu-card glass"><div class="edu-year">Undergraduate</div><h3>B.Sc. · Field to be added</h3><p>Shahid Beheshti University</p><div class="edu-note">The bachelor's field is intentionally left open until confirmed.</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="toolkit">
+    <div class="shell reveal">
+      <div class="section-head"><div><div class="section-index">05 / Toolkit</div><h2>Tools & methods.</h2></div><p class="section-lead">A working set of geospatial, scientific-computing and remote-sensing technologies relevant to the current research direction.</p></div>
+      <div class="tool-grid">
+        <span class="tool-chip">Python</span><span class="tool-chip">NumPy</span><span class="tool-chip">SciPy</span><span class="tool-chip">scikit-learn</span><span class="tool-chip">PROSAIL-D</span><span class="tool-chip">Sentinel-2</span><span class="tool-chip">GIS</span><span class="tool-chip">GeoTIFF / COG</span><span class="tool-chip">PostGIS</span><span class="tool-chip">Git</span><span class="tool-chip">Earth Observation</span><span class="tool-chip">Spectral Analysis</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="shell reveal">
+      <div class="contact-panel glass">
+        <div><div class="section-index">06 / Connect</div><h2>Let's map what comes next.</h2><p>Open to research conversations and collaborations around remote sensing, GeoAI and precision agriculture.</p></div>
+        <div class="contact-links"><a href="https://github.com/Mahdikalantari555" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a><a href="https://www.linkedin.com/in/mohamad-mahdi-kalantari-8a8875380/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a><a href="#home" id="backTop"><span>Back to top</span><span>↑</span></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="shell footer"><span>© 2026 · MOHAMAD MAHDI KALANTARI</span><span>Built around Earth observation & curiosity.</span></footer>
+
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card glass"><button class="icon-button modal-close" id="modalClose" aria-label="Close details">✕</button><div class="modal-kicker" id="modalKicker">Research project</div><h3 id="modalTitle">Project title</h3><p id="modalText"></p><div class="modal-details" id="modalTags"></div></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script>
+
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+
+// Subtle particle field and cursor glow.
+const canvas = $('#particles');
+const ctx = canvas.getContext('2d');
+let particles = [], mouse = {x: -1000, y: -1000};
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  particles = Array.from({length: Math.min(75, Math.floor(innerWidth / 18))}, () => ({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.3+.35}));
+}
+function drawParticles() {
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for (const p of particles) {
+    p.x += p.vx; p.y += p.vy;
+    if(p.x<0||p.x>innerWidth) p.vx *= -1;
+    if(p.y<0||p.y>innerHeight) p.vy *= -1;
+    const dx=p.x-mouse.x, dy=p.y-mouse.y, dist=Math.hypot(dx,dy);
+    if(dist<115) { p.x += dx/(dist||1)*.12; p.y += dy/(dist||1)*.12; }
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle='rgba(111,205,201,.52)'; ctx.fill();
+  }
+  requestAnimationFrame(drawParticles);
+}
+resizeCanvas(); drawParticles(); addEventListener('resize',resizeCanvas);
+const cursorGlow=$('#cursorGlow');
+addEventListener('pointermove',e=>{ mouse.x=e.clientX; mouse.y=e.clientY; cursorGlow.style.left=e.clientX+'px'; cursorGlow.style.top=e.clientY+'px'; });
+
+// Mobile navigation.
+$('#menuToggle').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));
+$$('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('open')));
+$('#printBtn').addEventListener('click',()=>window.print());
+
+// Reveal-on-scroll.
+const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{ if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);} }),{threshold:.12});
+$$('.reveal').forEach(el=>observer.observe(el));
+
+// Small 3D tilt for project panels.
+$$('.project-card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    card.style.transform=`perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-2px)`;
+  });
+  card.addEventListener('pointerleave',()=>card.style.transform='');
+});
+
+// Project detail dialogs.
+const projectData={
+  cwc:{kicker:'MSc research · ongoing',title:'Canopy Water Content Retrieval',text:'This research direction investigates whether and under what conditions Sentinel-2 multispectral observations can support canopy water content retrieval. The approach explores spectral information and radiative-transfer simulations, with attention to parameter identifiability, uncertainty and the limits of reliable interpretation. The page describes a research direction, not a claim of validated field accuracy.',tags:['Sentinel-2','Canopy water content','PROSAIL-D','Uncertainty','Spectral analysis']},
+  biospectra:{kicker:'Research codebase',title:'BioSpectra',text:'BioSpectra is a research-oriented computational project for exploring vegetation spectral behaviour and parameter retrieval. Current themes include PROSAIL-D simulation, symbolic spectral indices and identifiability analysis — asking when a vegetation parameter can be recovered from multispectral observations, and when the data do not contain enough information.',tags:['Python','PROSAIL-D','Spectral indices','Identifiability','GeoAI']}
+};
+const modal=$('#projectModal');
+function openProject(id){const d=projectData[id];if(!d)return;$('#modalKicker').textContent=d.kicker;$('#modalTitle').textContent=d.title;$('#modalText').textContent=d.text;$('#modalTags').innerHTML=d.tags.map(t=>`<span>${t}</span>`).join('');modal.classList.add('show');$('#modalClose').focus();}
+$$('[data-project]').forEach(card=>{card.addEventListener('click',()=>openProject(card.dataset.project));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(card.dataset.project);}});});
+function closeModal(){modal.classList.remove('show');}
+$('#modalClose').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+const LIBERTY='https://tiles.openfreemap.org/styles/liberty';
+const SATELLITE_STYLE={version:8,sources:{esri:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Tiles &copy; Esri'}},layers:[{id:'esri-imagery',type:'raster',source:'esri'}]};
+const DEM_URL='https://tiles.mapterhorn.com/tilejson.json';
+const researchPoints={type:'FeatureCollection',features:[
+  {type:'Feature',geometry:{type:'Point',coordinates:[48.65,31.25]},properties:{title:'Khuzestan region',detail:'Approximate regional research context — not a field boundary.'}},
+  {type:'Feature',geometry:{type:'Point',coordinates:[51.395,35.702]},properties:{title:'University of Tehran',detail:'Academic affiliation.'}}
+]};
+function pointLayers(map,prefix='research'){
+  if(!map.getSource(prefix+'-points')) map.addSource(prefix+'-points',{type:'geojson',data:researchPoints});
+  if(!map.getLayer(prefix+'-glow')) map.addLayer({id:prefix+'-glow',type:'circle',source:prefix+'-points',paint:{'circle-radius':15,'circle-color':'#55e7c7','circle-opacity':.13,'circle-blur':.8}});
+  if(!map.getLayer(prefix+'-dots')) map.addLayer({id:prefix+'-dots',type:'circle',source:prefix+'-points',paint:{'circle-radius':5,'circle-color':'#55e7c7','circle-stroke-width':2,'circle-stroke-color':'#e6fff9'}});
+}
+function addPopupEvents(map,layer){
+  map.on('click',layer,e=>{
+    const f=e.features?.[0]; if(!f)return;
+    new maplibregl.Popup({closeButton:true,offset:12}).setLngLat(f.geometry.coordinates).setHTML(`<strong>${f.properties.title}</strong><small>${f.properties.detail}</small>`).addTo(map);
+  });
+  map.on('mouseenter',layer,()=>map.getCanvas().style.cursor='pointer');
+  map.on('mouseleave',layer,()=>map.getCanvas().style.cursor='');
+}
+
+let globe, terrainMap;
+try {
+  globe=new maplibregl.Map({container:'globe',style:LIBERTY,center:[45,27],zoom:1.25,projection:{type:'globe'},attributionControl:false,interactive:true,dragRotate:true,canvasContextAttributes:{antialias:true}});
+  globe.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'© OpenFreeMap / © OpenStreetMap'}),'bottom-left');
+  globe.on('load',()=>{
+    globe.setProjection({type:'globe'});
+    pointLayers(globe,'globe');
+    addPopupEvents(globe,'globe-dots');
+    // Calm, continuous globe drift; user interaction pauses the drift.
+    let drift=true, last=performance.now();
+    const pause=()=>{drift=false;setTimeout(()=>drift=true,9000);};
+    ['mousedown','touchstart','wheel','dragstart'].forEach(ev=>globe.on(ev,pause));
+    function rotate(now){if(!document.hidden&&drift){const dt=Math.min((now-last)/1000,.05);globe.rotateTo(globe.getBearing()+dt*1.8,{duration:0});}last=now;requestAnimationFrame(rotate);}requestAnimationFrame(rotate);
+  });
+  $('#globeHome').addEventListener('click',()=>globe.easeTo({center:[45,27],zoom:1.25,bearing:0,pitch:0,duration:1200}));
+  $('#globeZoomIn').addEventListener('click',()=>globe.zoomIn({duration:350}));
+  $('#globeZoomOut').addEventListener('click',()=>globe.zoomOut({duration:350}));
+} catch(err) { console.warn('Globe initialization failed',err); }
+
+function addTerrain(map){
+  if(!map.getSource('terrain-dem')) map.addSource('terrain-dem',{type:'raster-dem',url:DEM_URL,tileSize:512,encoding:'terrarium',maxzoom:14,attribution:'<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>'});
+  if(!map.getLayer('terrain-hillshade')) map.addLayer({id:'terrain-hillshade',type:'hillshade',source:'terrain-dem',paint:{'hillshade-exaggeration':.42,'hillshade-shadow-color':'#08111c','hillshade-highlight-color':'#a4c0c1','hillshade-accent-color':'#294a57'}});
+  map.setTerrain({source:'terrain-dem',exaggeration:1.28});
+}
+function applyResearchPoints(map){
+  pointLayers(map,'local');
+  if(map.getLayer('local-dots')) addPopupEvents(map,'local-dots');
+}
+try {
+  terrainMap=new maplibregl.Map({container:'terrainMap',style:LIBERTY,center:[48.65,31.25],zoom:7.1,pitch:62,bearing:-18, maxPitch:78, attributionControl:false,antialias:true});
+  terrainMap.addControl(new maplibregl.NavigationControl({visualizePitch:true,showCompass:true}),'top-right');
+  terrainMap.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
+  terrainMap.on('load',()=>{addTerrain(terrainMap);applyResearchPoints(terrainMap);});
+  terrainMap.on('error',e=>{if(e?.error) console.warn('Map tile error',e.error);});
+  terrainMap.on('idle',()=>$('#mapError').style.display='none');
+  terrainMap.on('error',()=>{if(!terrainMap.loaded()) $('#mapError').style.display='grid';});
+  let satellite=false;
+  function setMapMode(mode){satellite=mode==='satellite';$('#darkMapBtn').classList.toggle('active',!satellite);$('#satelliteBtn').classList.toggle('active',satellite);terrainMap.setStyle(satellite?SATELLITE_STYLE:LIBERTY);terrainMap.once('style.load',()=>{addTerrain(terrainMap);applyResearchPoints(terrainMap);});}
+  $('#darkMapBtn').addEventListener('click',()=>setMapMode('terrain'));
+  $('#satelliteBtn').addEventListener('click',()=>setMapMode('satellite'));
+  $('#resetMapBtn').addEventListener('click',()=>terrainMap.flyTo({center:[48.65,31.25],zoom:7.1,pitch:62,bearing:-18,duration:1500,essential:true}));
+} catch(err) { console.warn('Terrain map initialization failed',err); $('#mapError').style.display='grid'; }
+
+// Keep map canvases sized correctly after responsive layout changes.
+addEventListener('resize',()=>{globe?.resize();terrainMap?.resize();});
+</script>
 </body>
 </html>
