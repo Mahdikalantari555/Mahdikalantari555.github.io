@@ -1015,7 +1015,7 @@
         // Point inside a single field near the river delta — a field observation
         { id: 2, name: 'AgriField', description: 'Field-observation app. One point, inside one field by the delta — exactly where the observer stands.', link: 'https://github.com/Mahdikalantari555/AgriField', geometry: 'POINT', points: [[.52,.78]] },
         // Polygon over the large city — population / geographic WebGIS
-        { id: 3, name: 'PGIS', description: 'WebGIS for population and geographic information. The polygon covers the city whose people it maps.', link: 'https://github.com/Mahdikalantari555/PGIS', geometry: 'POLYGON', points: [[.63,.24],[.79,.21],[.86,.33],[.80,.45],[.65,.44],[.60,.33]] },
+        { id: 3, name: 'PGIS', description: 'WebGIS for population and geographic information. The polygon covers the city whose people it maps.', link: 'https://github.com/Mahdikalantari555/PGIS', geometry: 'POLYGON', points: [[.66,.26],[.78,.24],[.83,.33],[.79,.42],[.67,.42],[.63,.33]] },
         // Line following the highway down the right side of the scene
         { id: 4, name: 'RoadScope', description: 'Urban incident analysis. The line follows the highway it watches.', link: 'https://github.com/Mahdikalantari555/RoadScope', geometry: 'LINESTRING', points: [[.835,.06],[.815,.24],[.79,.42],[.765,.60],[.735,.78],[.71,.93]] },
         // Line following the river — data flowing from source to delta
@@ -1207,8 +1207,8 @@
             const highwayX = .84 - .14 * v + .022 * Math.sin(v * 8.2 + 1.1);
             const valleyRoadY = .39 - .045 * u + .024 * Math.sin(u * 7.6 + .4);
             const roadMask = clamp(Math.max(
-              smoothstep(.0065, .002, Math.abs(u - highwayX)) * smoothstep(.02, .12, v) * smoothstep(.98, .88, v),
-              smoothstep(.0055, .0018, Math.abs(v - valleyRoadY)) * smoothstep(.22, .33, u) * smoothstep(.94, .85, u)
+              smoothstep(.010, .004, Math.abs(u - highwayX)) * smoothstep(.02, .12, v) * smoothstep(.98, .88, v),
+              smoothstep(.008, .003, Math.abs(v - valleyRoadY)) * smoothstep(.22, .33, u) * smoothstep(.94, .85, u)
             ), 0, 1);
 
             const rock = clamp(smoothstep(.48, .72, elev + ridgeSharp * mountainZone * .17) * (1 - agZone * .8) * (1 - urban * .85) * (1 - water), 0, 1);
@@ -1227,7 +1227,6 @@
             mixSpectrum(base, street && urban > .28
               ? [148, 145, 134, 71, 146]
               : [107 + grain * 22, 108 + grain * 20, 101 + grain * 19, 72 + grain * 9, 124 + grain * 16], urban * .94);
-            if (roadMask > 0) mixSpectrum(base, [139, 134, 122, 76, 134], roadMask * .92);
 
             const seasonalForestWeight = forest * (1 - crop * .7) * (1 - water);
             const autumnShift = seasonalForestWeight * (.4 + .6 * hash2(cellU + 9, cellV + 5));
@@ -1241,6 +1240,10 @@
                 target[2] += (field[2] - fieldBorder * 20 - target[2]) * crop;
                 target[3] += (field[3] - fieldBorder * 19 - target[3]) * crop;
                 target[4] += (field[4] - fieldBorder * 12 - target[4]) * crop;
+              }
+              if (roadMask > 0) { // asphalt on top of every cover type, incl. fields
+                const road = [88, 86, 80, 64, 112];
+                for (let b = 0; b < 5; b++) target[b] += (road[b] - target[b]) * roadMask * .95;
               }
               if (s === 0) {
                 target[0] += seasonalForestWeight * 11; target[2] += seasonalForestWeight * 7;
