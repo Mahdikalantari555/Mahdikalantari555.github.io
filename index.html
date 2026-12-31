@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet" />
 <style>
 :root {
   --bg: #070b12;
@@ -180,12 +179,6 @@ h2 { font: 600 clamp(30px, 4vw, 46px)/1.1 var(--display); letter-spacing: -.055e
 .modal-details span { border: 1px solid var(--line); padding: 7px 9px; color: #a9bdc9; border-radius: 6px; font: 8px var(--mono); }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
-.maplibregl-ctrl-attrib { background: rgba(8,16,26,.75) !important; color: #9ab0c0 !important; }
-.maplibregl-ctrl-attrib a { color: #b9d6e4 !important; }
-.maplibregl-popup-content { background: #0e1b29; color: #e6f3f4; border: 1px solid rgba(85,231,199,.28); border-radius: 10px; box-shadow: 0 15px 45px rgba(0,0,0,.4); font: 11px var(--body); padding: 13px 16px; }
-.maplibregl-popup-content strong { color: var(--mint); display: block; margin-bottom: 5px; font: 600 12px var(--display); }
-.maplibregl-popup-content small { color: #91a9b8; line-height: 1.5; }
-.maplibregl-popup-tip { border-top-color: #0e1b29 !important; border-bottom-color: #0e1b29 !important; }
 @keyframes pulse { 50% { opacity: .35; box-shadow: 0 0 3px var(--mint); } }
 @keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) {
@@ -279,8 +272,8 @@ h2 { font: 600 clamp(30px, 4vw, 46px)/1.1 var(--display); letter-spacing: -.055e
     </div>
     <div class="globe-stage" aria-label="Interactive 3D globe">
       <div class="orbit one"></div><div class="orbit two"></div><div class="orbit-node"></div>
-      <div class="globe-frame"><div id="globe"></div></div>
-      <div class="globe-hud hud-top"><div class="hud-label">Planetary view</div><div class="hud-value"><b>EARTH</b> / LIVE TILES</div><div class="hud-coords">01 · GLOBAL CONTEXT</div></div>
+      <div class="globe-frame"><canvas id="globe" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+      <div class="globe-hud hud-top"><div class="hud-label">Planetary view</div><div class="hud-value"><b>EARTH</b> / MAPBLOOD</div><div class="hud-coords">01 · GLOBAL CONTEXT</div></div>
       <div class="globe-hud hud-bottom"><div class="hud-label">Research lens</div><div class="hud-value">Spectral intelligence</div><div class="hud-coords">SENTINEL · PROSAIL · GEOAI</div></div>
       <div class="globe-controls"><button id="globeHome" title="Reset globe">⌂</button><button id="globeZoomIn" title="Zoom in">＋</button><button id="globeZoomOut" title="Zoom out">－</button></div>
     </div>
@@ -358,20 +351,20 @@ h2 { font: 600 clamp(30px, 4vw, 46px)/1.1 var(--display); letter-spacing: -.055e
     <div class="shell reveal">
       <div class="section-head">
         <div><div class="section-index">03 / Geo-spatial lab</div><h2>Ground the research in place.</h2></div>
-        <p class="section-lead">Explore a real interactive basemap with 3D terrain. The regional marker is intentionally approximate and represents research context, not a surveyed field boundary.</p>
+        <p class="section-lead">Explore a real interactive basemap rendered by MapBlood, my own Blood/WebAssembly map engine. The regional marker is intentionally approximate and represents research context, not a surveyed field boundary.</p>
       </div>
       <div class="map-shell">
         <div class="map-toolbar">
-          <div class="map-title-wrap"><div class="focus-icon" style="width:38px;height:38px;flex-basis:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21"/></svg></div><div><div class="map-title">Khuzestan · Regional research context</div><div class="map-subtitle">3D TERRAIN / INTERACTIVE CARTOGRAPHY</div></div></div>
-          <div class="map-actions"><button class="active" id="darkMapBtn">Terrain view</button><button id="satelliteBtn">Satellite imagery</button><button id="resetMapBtn">Reset camera ↺</button></div>
+          <div class="map-title-wrap"><div class="focus-icon" style="width:38px;height:38px;flex-basis:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21"/></svg></div><div><div class="map-title">Khuzestan · Regional research context</div><div class="map-subtitle">MAPBLOOD · VECTOR TILES / LABELS / 3D BUILDINGS</div></div></div>
+          <div class="map-actions"><button class="active" id="darkMapBtn">Vector view</button><button id="satelliteBtn">Satellite imagery</button><button id="resetMapBtn">Reset camera ↺</button></div>
         </div>
         <div class="map-view">
-          <div id="terrainMap"></div>
+          <canvas id="terrainMap" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
           <div class="map-error" id="mapError"><div><strong>Map tiles unavailable</strong><span>The interactive map needs an internet connection to load external basemap and elevation tiles. The rest of this portfolio works offline.</span></div></div>
           <div class="map-overlay"><div class="map-overlay-label">Selected area</div><div class="map-overlay-value">South-west Iran / approximate</div></div>
-          <div class="map-legend"><span><i class="legend-dot"></i>Research context</span><span>3D elevation</span></div>
+          <div class="map-legend"><span><i class="legend-dot"></i>Research context</span><span>MapBlood engine</span></div>
         </div>
-        <div class="map-foot"><span>SCENE: KHUZESTAN REGION · NOT A FIELD SURVEY</span><span>Basemap: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · Terrain: <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Mapterhorn</a> · Imagery: Esri</span></div>
+        <div class="map-foot"><span>SCENE: KHUZESTAN REGION · NOT A FIELD SURVEY</span><span>Engine: <a href="https://github.com/Mahdikalantari555/MapBlood" target="_blank" rel="noopener">MapBlood</a> · Vector tiles: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · Imagery: Esri</span></div>
       </div>
     </div>
   </section>
@@ -414,138 +407,51 @@ h2 { font: 600 clamp(30px, 4vw, 46px)/1.1 var(--display); letter-spacing: -.055e
   <div class="modal-card glass"><button class="icon-button modal-close" id="modalClose" aria-label="Close details">✕</button><div class="modal-kicker" id="modalKicker">Research project</div><h3 id="modalTitle">Project title</h3><p id="modalText"></p><div class="modal-details" id="modalTags"></div></div>
 </div>
 
-<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script type="module">
+import { loadCore, MapBlood } from './mapblood/mapblood.js';
+import { addVectorLayer } from './mapblood/vector.js';
+import { GlobeView } from './mapblood/globe.js';
+try {
+  const globe = new GlobeView(document.getElementById('globe'), { yaw: 0.6, pitch: 0.25, distance: 3.2 });
+  globe.loadTexture('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg').catch(() => {});
+  let drift = true;
+  const pause = () => { drift = false; setTimeout(() => drift = true, 9000); };
+  ['pointerdown','wheel','touchstart'].forEach(ev => globe.canvas.addEventListener(ev, pause));
+  (function rotate(){ if (!document.hidden && drift) { globe.yaw += 0.0016; globe.render(); } requestAnimationFrame(rotate); })();
+  document.getElementById('globeHome').addEventListener('click', () => { globe.yaw = 0.6; globe.pitch = 0.25; globe.distance = 3.2; globe.render(); });
+  document.getElementById('globeZoomIn').addEventListener('click', () => { globe.distance = Math.max(1.7, globe.distance * 0.85); globe.render(); });
+  document.getElementById('globeZoomOut').addEventListener('click', () => { globe.distance = Math.min(8, globe.distance * 1.18); globe.render(); });
+} catch (err) { console.warn('Globe initialization failed', err); }
+try {
+  const core = await loadCore('./mapblood/core.wasm');
+  const map = new MapBlood(document.getElementById('terrainMap'), core, {
+    center: [48.65, 31.25], zoom: 8,
+    tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '© OpenStreetMap contributors · MapBlood',
+  });
+  map.addLayer({ type: 'FeatureCollection', features: [
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [48.65, 31.25] }, properties: { title: 'Khuzestan region' } },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [51.395, 35.702] }, properties: { title: 'University of Tehran' } },
+  ]});
+  let vector = addVectorLayer(map, {});
+  document.getElementById('mapError').style.display = 'none';
+  const darkBtn = document.getElementById('darkMapBtn'), satBtn = document.getElementById('satelliteBtn');
+  darkBtn.addEventListener('click', () => {
+    darkBtn.classList.add('active'); satBtn.classList.remove('active');
+    map.setTileUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap contributors · MapBlood');
+    if (!vector) vector = addVectorLayer(map, {});
+  });
+  satBtn.addEventListener('click', () => {
+    satBtn.classList.add('active'); darkBtn.classList.remove('active');
+    map.setTileUrl('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Tiles © Esri · MapBlood');
+    if (vector) { vector.remove(); vector = null; }
+  });
+  document.getElementById('resetMapBtn').addEventListener('click', () => map.setView([48.65, 31.25], 8));
+} catch (err) { console.warn('MapBlood initialization failed', err); document.getElementById('mapError').style.display = 'grid'; }
+</script>
 <script>
-
-const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-
-// Subtle particle field and cursor glow.
-const canvas = $('#particles');
-const ctx = canvas.getContext('2d');
-let particles = [], mouse = {x: -1000, y: -1000};
-function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
-  canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  particles = Array.from({length: Math.min(75, Math.floor(innerWidth / 18))}, () => ({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.3+.35}));
-}
-function drawParticles() {
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  for (const p of particles) {
-    p.x += p.vx; p.y += p.vy;
-    if(p.x<0||p.x>innerWidth) p.vx *= -1;
-    if(p.y<0||p.y>innerHeight) p.vy *= -1;
-    const dx=p.x-mouse.x, dy=p.y-mouse.y, dist=Math.hypot(dx,dy);
-    if(dist<115) { p.x += dx/(dist||1)*.12; p.y += dy/(dist||1)*.12; }
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle='rgba(111,205,201,.52)'; ctx.fill();
-  }
-  requestAnimationFrame(drawParticles);
-}
-resizeCanvas(); drawParticles(); addEventListener('resize',resizeCanvas);
-const cursorGlow=$('#cursorGlow');
-addEventListener('pointermove',e=>{ mouse.x=e.clientX; mouse.y=e.clientY; cursorGlow.style.left=e.clientX+'px'; cursorGlow.style.top=e.clientY+'px'; });
-
-// Mobile navigation.
-$('#menuToggle').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));
-$$('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('open')));
-$('#printBtn').addEventListener('click',()=>window.print());
-
-// Reveal-on-scroll.
-const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{ if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);} }),{threshold:.12});
-$$('.reveal').forEach(el=>observer.observe(el));
-
-// Small 3D tilt for project panels.
-$$('.project-card').forEach(card=>{
-  card.addEventListener('pointermove',e=>{
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-    card.style.transform=`perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-2px)`;
-  });
-  card.addEventListener('pointerleave',()=>card.style.transform='');
-});
-
-// Project detail dialogs.
-const projectData={
-  capillary:{kicker:'Geospatial infrastructure · Blood',title:'Capillary',text:'Capillary is the geospatial infrastructure layer of the Blood ecosystem — the foundation other code is written on, not a complete remote-sensing tool. It speaks STAC, builds data cubes and runs raster operations from a tiny native binary, with a live site at capillary.bloodpkgs.org.',tags:['Blood','STAC','Data cube','COG']},
-  geodataengine:{kicker:'EO data infrastructure',title:'GeoDataEngine',text:'GeoDataEngine handles discovery, access and preparation of Earth-observation data. Instead of downloading whole scenes, it fetches only the bands and windows an analysis actually needs and returns analysis-ready time series.',tags:['Python','Sentinel-2','Landsat','STAC']},
-  pgis:{kicker:'WebGIS',title:'PGIS',text:'PGIS is an interactive Web GIS for population and geographic information, built as a bachelor project and grown since — spatial layers, querying and exploration directly in the browser.',tags:['WebGIS','Population','Geographic information']},
-  bloodtorch:{kicker:'Tensor runtime · Blood',title:'BloodTorch',text:'BloodTorch is a CPU tensor runtime with arena-tape autograd, written in Blood. It implements attention and transformer blocks, fused recurrent ops and parallel matmul in a tiny binary — competitive with PyTorch on small CPU workloads.',tags:['Blood','Autograd','Transformers','CPU']},
-  metric:{kicker:'Evapotranspiration · Landsat',title:'METRIC',text:'An implementation of the METRIC surface energy-balance model on Landsat imagery, estimating evapotranspiration field by field for agricultural water management.',tags:['Landsat','Energy balance','Agriculture','ET']}
-};
-const modal=$('#projectModal');
-function openProject(id){const d=projectData[id];if(!d)return;$('#modalKicker').textContent=d.kicker;$('#modalTitle').textContent=d.title;$('#modalText').textContent=d.text;$('#modalTags').innerHTML=d.tags.map(t=>`<span>${t}</span>`).join('');modal.classList.add('show');$('#modalClose').focus();}
-$$('[data-project]').forEach(card=>{card.addEventListener('click',()=>openProject(card.dataset.project));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(card.dataset.project);}});});
-function closeModal(){modal.classList.remove('show');}
-$('#modalClose').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-
-const LIBERTY='https://tiles.openfreemap.org/styles/liberty';
-const SATELLITE_STYLE={version:8,sources:{esri:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Tiles &copy; Esri'}},layers:[{id:'esri-imagery',type:'raster',source:'esri'}]};
-const DEM_URL='https://tiles.mapterhorn.com/tilejson.json';
-const researchPoints={type:'FeatureCollection',features:[
-  {type:'Feature',geometry:{type:'Point',coordinates:[48.65,31.25]},properties:{title:'Khuzestan region',detail:'Approximate regional research context — not a field boundary.'}},
-  {type:'Feature',geometry:{type:'Point',coordinates:[51.395,35.702]},properties:{title:'University of Tehran',detail:'Academic affiliation.'}}
-]};
-function pointLayers(map,prefix='research'){
-  if(!map.getSource(prefix+'-points')) map.addSource(prefix+'-points',{type:'geojson',data:researchPoints});
-  if(!map.getLayer(prefix+'-glow')) map.addLayer({id:prefix+'-glow',type:'circle',source:prefix+'-points',paint:{'circle-radius':15,'circle-color':'#55e7c7','circle-opacity':.13,'circle-blur':.8}});
-  if(!map.getLayer(prefix+'-dots')) map.addLayer({id:prefix+'-dots',type:'circle',source:prefix+'-points',paint:{'circle-radius':5,'circle-color':'#55e7c7','circle-stroke-width':2,'circle-stroke-color':'#e6fff9'}});
-}
-function addPopupEvents(map,layer){
-  map.on('click',layer,e=>{
-    const f=e.features?.[0]; if(!f)return;
-    new maplibregl.Popup({closeButton:true,offset:12}).setLngLat(f.geometry.coordinates).setHTML(`<strong>${f.properties.title}</strong><small>${f.properties.detail}</small>`).addTo(map);
-  });
-  map.on('mouseenter',layer,()=>map.getCanvas().style.cursor='pointer');
-  map.on('mouseleave',layer,()=>map.getCanvas().style.cursor='');
-}
-
-let globe, terrainMap;
-try {
-  globe=new maplibregl.Map({container:'globe',style:LIBERTY,center:[45,27],zoom:1.25,projection:{type:'globe'},attributionControl:false,interactive:true,dragRotate:true,canvasContextAttributes:{antialias:true}});
-  globe.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'© OpenFreeMap / © OpenStreetMap'}),'bottom-left');
-  globe.on('load',()=>{
-    globe.setProjection({type:'globe'});
-    pointLayers(globe,'globe');
-    addPopupEvents(globe,'globe-dots');
-    // Calm, continuous globe drift; user interaction pauses the drift.
-    let drift=true, last=performance.now();
-    const pause=()=>{drift=false;setTimeout(()=>drift=true,9000);};
-    ['mousedown','touchstart','wheel','dragstart'].forEach(ev=>globe.on(ev,pause));
-    function rotate(now){if(!document.hidden&&drift){const dt=Math.min((now-last)/1000,.05);globe.rotateTo(globe.getBearing()+dt*1.8,{duration:0});}last=now;requestAnimationFrame(rotate);}requestAnimationFrame(rotate);
-  });
-  $('#globeHome').addEventListener('click',()=>globe.easeTo({center:[45,27],zoom:1.25,bearing:0,pitch:0,duration:1200}));
-  $('#globeZoomIn').addEventListener('click',()=>globe.zoomIn({duration:350}));
-  $('#globeZoomOut').addEventListener('click',()=>globe.zoomOut({duration:350}));
-} catch(err) { console.warn('Globe initialization failed',err); }
-
-function addTerrain(map){
-  if(!map.getSource('terrain-dem')) map.addSource('terrain-dem',{type:'raster-dem',url:DEM_URL,tileSize:512,encoding:'terrarium',maxzoom:14,attribution:'<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>'});
-  if(!map.getLayer('terrain-hillshade')) map.addLayer({id:'terrain-hillshade',type:'hillshade',source:'terrain-dem',paint:{'hillshade-exaggeration':.42,'hillshade-shadow-color':'#08111c','hillshade-highlight-color':'#a4c0c1','hillshade-accent-color':'#294a57'}});
-  map.setTerrain({source:'terrain-dem',exaggeration:1.28});
-}
-function applyResearchPoints(map){
-  pointLayers(map,'local');
-  if(map.getLayer('local-dots')) addPopupEvents(map,'local-dots');
-}
-try {
-  terrainMap=new maplibregl.Map({container:'terrainMap',style:LIBERTY,center:[48.65,31.25],zoom:7.1,pitch:62,bearing:-18, maxPitch:78, attributionControl:false,antialias:true});
-  terrainMap.addControl(new maplibregl.NavigationControl({visualizePitch:true,showCompass:true}),'top-right');
-  terrainMap.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
-  terrainMap.on('load',()=>{addTerrain(terrainMap);applyResearchPoints(terrainMap);});
-  terrainMap.on('error',e=>{if(e?.error) console.warn('Map tile error',e.error);});
-  terrainMap.on('idle',()=>$('#mapError').style.display='none');
-  terrainMap.on('error',()=>{if(!terrainMap.loaded()) $('#mapError').style.display='grid';});
-  let satellite=false;
-  function setMapMode(mode){satellite=mode==='satellite';$('#darkMapBtn').classList.toggle('active',!satellite);$('#satelliteBtn').classList.toggle('active',satellite);terrainMap.setStyle(satellite?SATELLITE_STYLE:LIBERTY);terrainMap.once('style.load',()=>{addTerrain(terrainMap);applyResearchPoints(terrainMap);});}
-  $('#darkMapBtn').addEventListener('click',()=>setMapMode('terrain'));
-  $('#satelliteBtn').addEventListener('click',()=>setMapMode('satellite'));
-  $('#resetMapBtn').addEventListener('click',()=>terrainMap.flyTo({center:[48.65,31.25],zoom:7.1,pitch:62,bearing:-18,duration:1500,essential:true}));
-} catch(err) { console.warn('Terrain map initialization failed',err); $('#mapError').style.display='grid'; }
-
 // Keep map canvases sized correctly after responsive layout changes.
-addEventListener('resize',()=>{globe?.resize();terrainMap?.resize();});
+
 </script>
 </body>
 </html>
